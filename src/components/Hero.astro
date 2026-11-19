@@ -1,0 +1,34 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  image: string;
+  ctaLabel: string;
+  ctaHref: string;
+}
+
+const { eyebrow, title, image, ctaLabel, ctaHref } = Astro.props;
+---
+
+<section class="relative flex min-h-560px h-[calc(100vh-72px)] items-end overflow-hidden">
+  <img
+    src={image}
+    alt=""
+    class="absolute inset-0 h-full w-full object-cover"
+  />
+  <div class="absolute inset-0 bg-linear-to-t from-black via-black/60 to-transparent"></div>
+
+  <div class="relative mx-auto w-full max-w-6xl px-6 pb-16">
+    <p class="text-2xl font-bold uppercase tracking-wide text-white">{eyebrow}</p>
+    <hr class="my-4 w-16 border-white/60" />
+    <h1 class="max-w-3xl text-5xl font-black uppercase leading-none text-white md:text-7xl">
+      {title}
+    </h1>
+    <a
+      href={ctaHref}
+      class="mt-8 inline-block bg-green-600 px-5 py-3 text-sm font-semibold rounded-br-2xl text-white transition-colors hover:bg-green-800"
+    >
+      {ctaLabel}
+    </a>
+  </div>
+</section>

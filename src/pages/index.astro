@@ -1,0 +1,18 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import Sectors from '../components/Sectors.astro';
+---
+
+<Layout title="AllproEPC" description="AllproEPC">
+  <Hero
+    eyebrow="Welcome to AllproEPC"
+    title="Innovative Engineering Solutions"
+    image="/public/bg-hero.jpg"
+    ctaLabel="Get Started"
+    ctaHref="/start"
+  />
+  <ServiceCards />
+  <Sectors />
+</Layout>

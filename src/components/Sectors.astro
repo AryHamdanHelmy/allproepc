@@ -1,0 +1,76 @@
+---
+const sectors = [
+  {
+    title: "Oil & Gas",
+    image: "/public/enginer.jpg",
+    description:
+      "Solusi EPC untuk fasilitas minyak dan gas, dari perencanaan hingga pengoperasian yang aman dan efisien.",
+    links: [
+      { label: "Fasilitas produksi", href: "/projects#oil-gas" },
+      { label: "Pipa & instalasi", href: "/projects#oil-gas" },
+    ],
+  },
+  {
+    title: "Power",
+    image: "/public/enginer.jpg",
+    description:
+      "Pembangunan dan perawatan infrastruktur kelistrikan yang andal untuk kebutuhan industri dan komersial.",
+    links: [
+      { label: "Pembangkit listrik", href: "/projects#power" },
+      { label: "Jaringan & substation", href: "/projects#power" },
+    ],
+  },
+  {
+    title: "Industri",
+    image: "/public/enginer.jpg",
+    description:
+      "Mendukung pabrik dan kawasan industri dengan rekayasa, pengadaan, dan konstruksi yang tepat waktu.",
+    links: [
+      { label: "Pab & manufaktur", href: "/projects#industries" },
+      { label: "Kawasan industri", href: "/projects#industries" },
+    ],
+  },
+];
+---
+
+<div class="bg-black">
+  <section class="rounded-tl-[40px] bg-white pb-24 pt-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <h2 class="mb-10 text-4xl font-black uppercase text-slate-900 md:text-6xl">
+        Sektor yang Kami Layani
+      </h2>
+
+      <div class="grid gap-8 md:grid-cols-3">
+        {
+          sectors.map((item) => (
+            <article>
+              <img
+                src={item.image}
+                alt={item.title}
+                class="aspect-16/10 w-full rounded-br-3xl object-cover"
+              />
+              <h3 class="mt-6 text-2xl font-black uppercase text-slate-900">
+                {item.title}
+              </h3>
+              <p class="mt-2 text-slate-600">{item.description}</p>
+
+              <ul class="mt-6">
+                {item.links.map((link) => (
+                  <li class="border-t border-slate-300">
+                    <a
+                      href={link.href}
+                      class="flex items-center justify-between py-3 text-sm text-slate-900 hover:text-blue-700"
+                    >
+                      {link.label}
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</div>

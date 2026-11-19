@@ -1,0 +1,70 @@
+---
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/services", label: "Services" },
+  { href: "/about", label: "About Us" },
+  { href: "/projects", label: "Projects" },
+  { href: "/contact", label: "Contact" },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-50 bg-black backdrop-blur">
+  <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
+    <a href="/" class="text-xl font-bold text-white">Allpro EPC</a>
+
+    <ul class="hidden items-start gap-8 md:flex">
+      {
+        links.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class:list={[
+                "text-sm font-medium transition-colors hover:text-gray-50",
+                currentPath === link.href ? "text-white" : "text-gray-400",
+              ]}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="flex items-center gap-4 md:hidden">
+      <button
+        id="menu-btn"
+        aria-label="Buka menu"
+        aria-expanded="false"
+      >
+        <svg class="h-6 w-6" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <ul 
+    id="mobile-menu"
+    class="absolute inset-x-0 top-full hidden border-t border-white/50 bg-black/80 backdrop-blur-md px-6 py-4 shadow-lg md:hidden">
+    {
+      links.map((link) => (
+        <li>
+          <a href={link.href} class="block py-2 text-white hover:text-blue-700">
+            {link.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</header>
+
+<script>
+  const btn = document.getElementById("menu-btn");
+  const menu = document.getElementById("mobile-menu");
+
+  btn?.addEventListener("click", () => {
+    const isOpen = !menu?.classList.toggle("hidden");
+    btn.setAttribute("aria-expanded", String(isOpen));
+  });
+</script>
