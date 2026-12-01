@@ -17,25 +17,25 @@ const profile = {
         <img
           src={profile.image}
           alt={profile.imageAlt}
-          class="aspect-4/3 w-full rounded-br-3xl rounded-tl-3xl object-cover md:h-full md:aspect-auto"
+          class="aspect-4/3 w-full rounded-br-3xl rounded-tl-3xl object-cover md:h-120 md:aspect-auto"
         />
       </div>
 
       <div class="flex flex-col md:col-span-7">
-        <p class="text-2xl font-medium leading-snug text-slate-600 md:text-4xl md:leading-snug">
+        <p class="text-xl font-normal text-slate-600 md:text-4xl">
           {profile.lead}
         </p>
 
-        <p class="mt-8 text-base leading-loose text-slate-900 md:text-lg md:leading-loose">
+        <p class="mt-8 text-base font-normal leading-snug text-slate-900 md:text-2xl md:leading-normal">
           Our company is committed to providing top-notch
-          <span class="text-green-600"> Engineering, Procurement, and Construction (EPC) services</span>,
+          <span class="text-blue-600"> Engineering, Procurement, and Construction (EPC) services</span>,
           along with maintenance and project management support, to our clients in the
-          <span class="text-green-600"> oil and gas, power, and industrial sectors</span>.
+          <span class="text-blue-600"> oil and gas, power, and industrial sectors</span>.
         </p>
 
         <a
           href={profile.ctaHref}
-          class="mt-10 inline-flex items-center gap-3 self-end rounded-full border border-slate-400 px-10 py-4 text-slate-700 transition-colors hover:border-green-600 hover:bg-green-600 hover:text-white md:mt-auto"
+          class="mt-10 inline-flex items-center gap-3 self-end rounded-full border border-slate-400 px-10 py-4 text-slate-700 transition-colors hover:border-white hover:bg-black hover:text-white md:mt-auto"
         >
           {profile.ctaLabel}
           <span aria-hidden="true">→</span>

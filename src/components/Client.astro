@@ -1,0 +1,41 @@
+---
+// Put client logos in public/clients/ and set `logo` to e.g. "/clients/pertamina.png".
+// While `logo` is empty, the tile shows the client name as text.
+const clients = [
+  { name: "Client Kensa", logo: "./ClientKensa.png" },
+  { name: "Client Name 2", logo: "./ClientLadang.png" },
+  { name: "Client Name 3", logo: "./ClientGuntner.png" },
+  { name: "Client Name 4", logo: "./ClientDetech.png" },
+  { name: "Client Name 5", logo: "./ClientTKG.png" },
+  { name: "Client Name 6", logo: "./ClientRetina.png" },
+];
+---
+
+<section class="bg-white pb-20 pt-16 md:pb-24">
+  <div class="mx-auto max-w-7xl">
+    <h2 class="px-6 pb-10 text-5xl font-light text-black">
+      Our Clients
+    </h2>
+
+    <ul class="grid grid-cols-2 gap-4 px-6 sm:grid-cols-3 md:gap-6 lg:grid-cols-6">
+      {
+        clients.map((client) => (
+          <li class="flex h-24 items-center justify-center rounded-tl-2xl rounded-br-2xl border border-slate-200 px-4 transition-colors duration-300 hover:border-blue-600">
+            {client.logo ? (
+              <img
+                src={client.logo}
+                alt={client.name}
+                loading="lazy"
+                class="max-h-12 w-auto object-contain opacity-70 transition duration-300 hover:opacity-100 hover:upscale-115"
+              />
+            ) : (
+              <span class="text-center text-sm font-semibold text-slate-400">
+                {client.name}
+              </span>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

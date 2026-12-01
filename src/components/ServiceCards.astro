@@ -47,7 +47,7 @@ const services = [
 
 <section class="relative bg-black border-0 pb-32 pt-16">
   <div class="mx-auto max-w-7xl">
-    <h1 class="flex px-6 text-white font-light text-4xl pb-10">Our Businesses</h1>
+    <h1 class="flex px-6 text-white font-light text-5xl pb-10">Our Businesses</h1>
     <div
       id="cards-track"
       class="flex snap-x snap-mandatory scroll-px-6 gap-10 overflow-x-auto px-6 py-4 [&::-webkit-scrollbar]:hidden md:gap-8"
@@ -63,7 +63,7 @@ const services = [
               <img
                 src={item.image}
                 alt={item.title}
-                class="h-100 w-full object-covera spect-3/4 rounded-tl-3xl rounded-br-3xl"
+                class="h-full md:h-100 w-full object-cover aspect-3/4 rounded-tl-3xl rounded-br-3xl"
               />
               <div class="absolute inset-0 bg-linear-to-t from-black/70 to-transparent" />
               <h3 class="absolute bottom-4 left-4 text-2xl font-black uppercase text-white">
@@ -76,7 +76,7 @@ const services = [
                 <li class="border-t border-white/40">
                   <a
                     href={link.href}
-                    class="flex items-center justify-between py-3 text-lg text-white"
+                    class="flex items-center justify-between py-3 text-sm md:text-lg text-white"
                   >
                     <span>{link.label}</span>
                     <span 

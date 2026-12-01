@@ -1,0 +1,99 @@
+---
+const company = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About Us" },
+  { href: "/projects", label: "Projects" },
+  { href: "/career", label: "Career" },
+  { href: "/news", label: "News" },
+  { href: "/contact", label: "Contact" },
+];
+
+const business = [
+  { href: "/business#fs-feed", label: "FS/FEED" },
+  { href: "/business#engineering", label: "Engineering" },
+  { href: "/business#procurement", label: "Procurement" },
+  { href: "/business#construction", label: "Construction" },
+  { href: "/business#commissioning", label: "Commissioning" },
+  { href: "/business#maintenance", label: "Operation & Maintenance" },
+];
+
+// TODO: replace the placeholders with the real company data.
+const contact = {
+  address: "Bizpoint Blok Istanbul Nomor 5. Desa/KeIurahan Sukamulya, Kec. Cikupa, Kab. Tangerang, Banten, Kode Pos : 15710, Indonesia",
+  phone: "+62816849705",
+  email: "info.allproepc@gmail.com",
+};
+
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-black text-white">
+  <div class="mx-auto max-w-7xl px-6">
+    <div class="grid gap-3 md:gap-12 border-t border-white/20 pb-12 pt-14 md:grid-cols-12">
+      <div class="col-span-3 md:col-span-5">
+        <a href="/" class="inline-block">
+          <img
+            src="/AllProLogo.png"
+            alt="Allpro EPC"
+            class="h-10 w-auto brightness-0 invert"
+          />
+        </a>
+        <p class="text-gray-400 py-6">
+          Integrated engineering, procurement, construction, and maintenance
+          solutions for the oil and gas, power, and industrial sectors.
+        </p>
+      </div>
+
+      <nav aria-label="Company" class="col-span-2">
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-white">Company</h3>
+        <ul class="mt-5 space-y-3">
+          {
+            company.map((link) => (
+              <li>
+                <a href={link.href} class="text-gray-400 transition-colors hover:text-white">
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <nav aria-label="Business" class="md:col-span-2">
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-white">Business</h3>
+        <ul class="mt-5 space-y-3">
+          {
+            business.map((link) => (
+              <li>
+                <a href={link.href} class="text-gray-400 transition-colors hover:text-white">
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div class="md:col-span-3">
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-white">Contact</h3>
+        <ul class="mt-5 space-y-3 text-gray-400">
+          <li>{contact.address}</li>
+          <li>
+            <a href={`tel:${contact.phone.replace(/\s/g, "")}`} class="transition-colors hover:text-white">
+              {contact.phone}
+            </a>
+          </li>
+          <li>
+            <a href={`mailto:${contact.email}`} class="transition-colors hover:text-white">
+              {contact.email}
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-white/20 py-6 text-sm text-gray-500">
+      &copy; {year} Allpro EPC. All rights reserved.
+    </div>
+  </div>
+</footer>
