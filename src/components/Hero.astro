@@ -10,7 +10,7 @@ interface Props {
 const { eyebrow, title, image, ctaLabel, ctaHref } = Astro.props;
 ---
 
-<section class="relative flex min-h-400px h-250 md:min-h-560px md:h-[calc(100vh-72px)] items-end overflow-hidden">
+<section class="relative flex min-h-100 h-215 md:min-h-140 md:h-[calc(100vh-72px)] items-end overflow-hidden">
   <img
     src={image}
     alt=""
@@ -18,9 +18,9 @@ const { eyebrow, title, image, ctaLabel, ctaHref } = Astro.props;
   />
   <div class="absolute inset-0 bg-linear-to-t from-black via-black/60 to-transparent"></div>
 
-  <div class="relative mx-auto w-full max-w-7xl max-h-screen px-6 pb-125 md:pb-16">
+  <div class="relative mx-auto w-full max-w-7xl max-h-screen px-6 pb-90 md:pb-16">
     <p class="text-2xl font-bold uppercase tracking-wide text-white">{eyebrow}</p>
-    <hr class="my-10 w-16 border-white/80" />
+    <hr class="my-10 w-16 border-white/80"/>
     <h1 class="max-w-3xl text-5xl font-medium uppercase leading-none text-white md:text-7xl">
       {title}
     </h1>

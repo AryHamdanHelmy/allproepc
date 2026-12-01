@@ -2,12 +2,12 @@
 // Put client logos in public/clients/ and set `logo` to e.g. "/clients/pertamina.png".
 // While `logo` is empty, the tile shows the client name as text.
 const clients = [
-  { name: "Client Kensa", logo: "./ClientKensa.png" },
-  { name: "Client Name 2", logo: "./ClientLadang.png" },
-  { name: "Client Name 3", logo: "./ClientGuntner.png" },
-  { name: "Client Name 4", logo: "./ClientDetech.png" },
-  { name: "Client Name 5", logo: "./ClientTKG.png" },
-  { name: "Client Name 6", logo: "./ClientRetina.png" },
+  { name: "Client Kensa", logo: "/ClientKensa.png" },
+  { name: "Client Name 2", logo: "/ClientLadang.png" },
+  { name: "Client Name 3", logo: "/ClientGuntner.png" },
+  { name: "Client Name 4", logo: "/ClientDetech.png" },
+  { name: "Client Name 5", logo: "/ClientTKG.png" },
+  { name: "Client Name 6", logo: "/ClientRetina.png" },
 ];
 ---
 
@@ -20,13 +20,13 @@ const clients = [
     <ul class="grid grid-cols-2 gap-4 px-6 sm:grid-cols-3 md:gap-6 lg:grid-cols-6">
       {
         clients.map((client) => (
-          <li class="flex h-24 items-center justify-center rounded-tl-2xl rounded-br-2xl border border-slate-200 px-4 transition-colors duration-300 hover:border-blue-600">
+          <li class="flex h-24 items-center hover:scale-105 justify-center rounded-tl-2xl rounded-br-2xl border border-slate-200 px-4 transition-colors duration-300 hover:border-blue-600">
             {client.logo ? (
               <img
                 src={client.logo}
                 alt={client.name}
                 loading="lazy"
-                class="max-h-12 w-auto object-contain opacity-70 transition duration-300 hover:opacity-100 hover:upscale-115"
+                class="max-h-12 w-auto object-contain opacity-70 transition duration-300 hover:opacity-100"
               />
             ) : (
               <span class="text-center text-sm font-semibold text-slate-400">
