@@ -2,42 +2,42 @@
 const services = [
   {
     title: "EPC",
-    image: "/public/enginer.jpg",
+    image: "/enginer.jpg",
     links: [
       { label: "Engineering", href: "/business#engineering" },
     ],
   },
   {
     title: "FS/FEED",
-    image: "/public/enginer.jpg",
+    image: "/enginer.jpg",
     links: [
       { label: "FS/FEED", href: "/business#FS/FEED" },
     ],
   },
   {
     title: "EPC",
-    image: "/public/enginer.jpg",
+    image: "/enginer.jpg",
     links: [
       { label: "Construction", href: "/business#construction" },
     ],
   },
   {
     title: "EPC",
-    image: "/public/enginer.jpg",
+    image: "/enginer.jpg",
     links: [
       { label: "Procurement", href: "/business#procurement" },
     ],
   },
   {
     title: "EPC",
-    image: "/public/enginer.jpg",
+    image: "/enginer.jpg",
     links: [
       { label: "Commissioning", href: "/business#commissioning" },
     ],
   },
   {
     title: "Operation & Maintenance",
-    image: "/public/enginer.jpg",
+    image: "/enginer.jpg",
     links: [
       { label: "Maintenance", href: "/business#maintenance" },
     ],
@@ -45,25 +45,25 @@ const services = [
 ];
 ---
 
-<section class="relative bg-black border-0 pb-24 pt-14">
+<section class="relative bg-black border-0 pb-32 pt-16">
   <div class="mx-auto max-w-7xl">
     <h1 class="flex px-6 text-white font-light text-4xl pb-10">Our Businesses</h1>
     <div
       id="cards-track"
-      class="flex snap-x snap-mandatory scroll-px-6 gap-10 overflow-x-auto px-6 scrollbar-none [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-3 md:gap-8 md:overflow-visible"
+      class="flex snap-x snap-mandatory scroll-px-6 gap-10 overflow-x-auto px-6 py-4 [&::-webkit-scrollbar]:hidden md:gap-8"
     >
       {
         services.map((item, i) => (
           <div
             class:list={[
-              "w-60 shrink-0 snap-start md:w-90 hover:scale-105  transition-transform duration-300",
+              "w-60 shrink-0 snap-start md:w-[calc((100%-4rem)/3)] hover:scale-105 transition-transform duration-300",
             ]}
           >
-            <div class="relative aspect-3/4 rounded-tl-3xl rounded-br-3xl overflow-hidden">
+            <div class="relative  overflow-hidden">
               <img
                 src={item.image}
                 alt={item.title}
-                class="h-full w-full object-cover"
+                class="h-100 w-full object-covera spect-3/4 rounded-tl-3xl rounded-br-3xl"
               />
               <div class="absolute inset-0 bg-linear-to-t from-black/70 to-transparent" />
               <h3 class="absolute bottom-4 left-4 text-2xl font-black uppercase text-white">
@@ -76,10 +76,12 @@ const services = [
                 <li class="border-t border-white/40">
                   <a
                     href={link.href}
-                    class="flex items-center justify-between py-3 text-lg text-white hover:text-gray-300"
+                    class="flex items-center justify-between py-3 text-lg text-white"
                   >
-                    {link.label}
-                    <span aria-hidden="true">→</span>
+                    <span>{link.label}</span>
+                    <span 
+                      aria-hidden="true"
+                      class="hover:text-black px-6 py-3 rounded-full hover:bg-white">view more →</span>
                   </a>
                 </li>
               ))}
@@ -87,6 +89,16 @@ const services = [
           </div>
         ))
       }
+    </div>
+
+    <div class="mt-10 flex justify-center px-6">
+      <a
+        href="/business"
+        class="inline-flex items-center gap-3 rounded-full border border-white/60 px-10 py-4 text-white transition-colors hover:bg-white hover:text-black"
+      >
+        View More
+        <span aria-hidden="true">→</span>
+      </a>
     </div>
   </div>
 </section>

@@ -34,20 +34,20 @@ const sectors = [
 ---
 
 <div class="bg-black">
-  <section class="rounded-tl-[40px] bg-white pb-24 pt-20">
-    <div class="mx-auto max-w-7xl px-6">
-      <h2 class="mb-10 text-4xl font-black uppercase text-slate-900 md:text-6xl">
-        Sektor yang Kami Layani
+  <section class="md:rounded-tl-[40px] bg-white pb-24 pt-14">
+    <div class="mx-auto max-w-7xl">
+      <h2 class="pb-10 px-6 text-4xl font-light text-black">
+        Business Areas
       </h2>
 
-      <div class="grid gap-8 md:grid-cols-3">
+      <div class="flex snap-x snap-mandatory scroll-px-6 gap-10 overflow-x-auto px-6 py-4 [&::-webkit-scrollbar]:hidden md:gap-8">
         {
           sectors.map((item) => (
-            <article>
+            <article class="w-60 shrink-0 snap-start transition-transform duration-300 hover:scale-105 md:w-[calc((100%-4rem)/3)]">
               <img
                 src={item.image}
                 alt={item.title}
-                class="aspect-16/10 w-full rounded-br-3xl rounded-tl-3xl object-cover"
+                class="aspect-3/4 w-full h-70 rounded-br-3xl rounded-tl-3xl object-cover"
               />
               <h3 class="mt-6 text-2xl font-black uppercase text-slate-900">
                 {item.title}
