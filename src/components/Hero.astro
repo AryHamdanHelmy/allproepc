@@ -4,29 +4,28 @@ interface Props {
   title: string;
   image: string;
   ctaLabel: string;
-  ctaHref: string;
 }
 
-const { eyebrow, title, image, ctaLabel, ctaHref } = Astro.props;
+const { eyebrow, title, image, ctaLabel} = Astro.props;
 ---
 
-<section class="relative flex min-h-100 h-215 md:min-h-140 md:h-[calc(100vh-72px)] items-end overflow-hidden">
+<section class="relative flex min-h-100 h-231 md:min-h-140 md:h-255 items-end overflow-hidden">
   <img
     src={image}
-    alt=""
+    alt="background image"
     class="absolute inset-0 h-full w-full object-cover"
   />
   <div class="absolute inset-0 bg-linear-to-t from-black via-black/60 to-transparent"></div>
 
-  <div class="relative mx-auto w-full max-w-7xl max-h-screen px-6 pb-90 md:pb-16">
+  <div class="relative mx-auto w-full max-w-7xl max-h-screen px-6 pb-90 md:pb-80">
     <p class="text-2xl font-bold uppercase tracking-wide text-white">{eyebrow}</p>
-    <hr class="my-10 w-16 border-white/80"/>
+    <hr class="my-8 w-75 border-2 border-white/80"/>
     <h1 class="max-w-3xl text-5xl font-medium uppercase leading-none text-white md:text-7xl">
       {title}
     </h1>
     <a
-      href={ctaHref}
-      class="mt-20 inline-block bg-transparent border-2 border-white px-6 py-4 text-md font-semibold rounded-br-3xl text-white transition-colors hover:bg-white hover:text-black hover:border-black"
+      href="/contact"
+      class="mt-20 inline-block bg-transparent border border-white px-6 py-4 text-md font-semibold rounded-br-3xl text-white transition-colors hover:bg-white hover:text-black hover:border-black"
     >
       {ctaLabel}
     </a>
