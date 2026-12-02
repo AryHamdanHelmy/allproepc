@@ -1,0 +1,122 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeader from "../components/PageHeader.astro";
+
+// TODO: replace all placeholders below with the real company data.
+const overview = {
+  image: "/enginer.jpg",
+  imageAlt: "Allpro EPC team",
+  title: "Who We Are",
+  paragraphs: [
+    "Company overview paragraph 1. Write who Allpro EPC is, when it was established, and what it does.",
+    "Company overview paragraph 2. Write about the experience, the industries served, and what makes the company different.",
+  ],
+};
+
+const stats = [
+  { value: "00+", label: "Years of Experience" },
+  { value: "00+", label: "Projects Completed" },
+  { value: "00+", label: "Clients" },
+  { value: "00+", label: "Professionals" },
+];
+
+const vision =
+  "Vision statement. Write the company vision here.";
+
+const missions = [
+  "Mission point 1",
+  "Mission point 2",
+  "Mission point 3",
+];
+
+const values = [
+  { title: "Safety", text: "Short description of this value." },
+  { title: "Quality", text: "Short description of this value." },
+  { title: "Integrity", text: "Short description of this value." },
+  { title: "Innovation", text: "Short description of this value." },
+];
+---
+
+<Layout
+  title="About Us | Allpro EPC"
+  description="Learn about Allpro EPC: who we are, our vision and mission, and the values that guide our work."
+>
+  <PageHeader
+    eyebrow="Company Profile"
+    title="About Us"
+    description="Get to know Allpro EPC and the values behind our work."
+    image="/bg-hero.jpg"
+  />
+
+  <section class="bg-white py-20 md:py-24">
+    <div class="mx-auto grid max-w-7xl md:max-w-250 gap-10 px-6 md:grid-cols-12 md:gap-12">
+      <div class="md:col-span-5">
+        <img
+          src={overview.image}
+          alt={overview.imageAlt}
+          loading="lazy"
+          class="aspect-4/3 w-full rounded-br-3xl rounded-tl-3xl object-cover md:aspect-auto md:h-full"
+        />
+      </div>
+      <div class="md:col-span-7">
+        <h2 class="text-3xl font-black uppercase text-slate-900 md:text-5xl">
+          {overview.title}
+        </h2>
+        <div class="mt-8 space-y-6 text-lg leading-relaxed text-slate-600">
+          {overview.paragraphs.map((text) => <p>{text}</p>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white pb-20 md:pb-24">
+    <dl class="mx-auto grid max-w-7xl md:max-w-250 grid-cols-2 gap-y-10 border-t border-slate-200 px-6 pt-14 lg:grid-cols-4">
+      {
+        stats.map((stat) => (
+          <div class="flex flex-col">
+            <dt class="order-2 mt-2 text-slate-600">{stat.label}</dt>
+            <dd class="text-5xl font-black text-green-600 md:text-6xl">{stat.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="bg-black py-20 text-white md:py-24">
+    <div class="mx-auto grid max-w-7xl md:max-w-250 gap-12 px-6 md:grid-cols-2 md:gap-16">
+      <div>
+        <h2 class="text-4xl font-light md:text-5xl">Vision</h2>
+        <p class="mt-6 text-lg leading-relaxed text-gray-300">{vision}</p>
+      </div>
+      <div>
+        <h2 class="text-4xl font-light md:text-5xl">Mission</h2>
+        <ul class="mt-6 space-y-4 text-lg text-gray-300">
+          {
+            missions.map((mission) => (
+              <li class="flex gap-3">
+                <span class="mt-3 size-2 shrink-0 rounded-full bg-green-600" aria-hidden="true"></span>
+                {mission}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white py-20 md:py-24">
+    <div class="mx-auto max-w-7xl md:max-w-250 px-6">
+      <h2 class="text-3xl font-black uppercase text-slate-900 md:text-5xl">Our Values</h2>
+      <ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          values.map((value) => (
+            <li class="rounded-tl-2xl rounded-br-2xl border border-slate-200 p-6 transition-colors duration-300 hover:border-green-600">
+              <h3 class="text-xl font-bold text-slate-900">{value.title}</h3>
+              <p class="mt-3 text-slate-600">{value.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Layout>

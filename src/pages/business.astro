@@ -1,0 +1,149 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeader from "../components/PageHeader.astro";
+
+// TODO: replace the placeholder copy and images with the real content.
+const services = [
+  {
+    id: "fs-feed",
+    title: "FS/FEED",
+    image: "/enginer.jpg",
+    summary:
+      "Feasibility Study and Front-End Engineering to define the project scope, cost, and schedule before investment decisions are made.",
+    items: [
+      "Technical and economic feasibility assessment",
+      "Conceptual and basic design",
+      "Cost estimation and project scheduling",
+      "Risk and constraint evaluation",
+    ],
+  },
+  {
+    id: "engineering",
+    title: "Engineering",
+    image: "/enginer.jpg",
+    summary:
+      "Detailed engineering that turns the approved design basis into construction-ready drawings, specifications, and documents.",
+    items: [
+      "Detailed design across all disciplines",
+      "3D modeling and design review",
+      "Technical specifications and datasheets",
+      "Engineering documentation and as-built records",
+    ],
+  },
+  {
+    id: "procurement",
+    title: "Procurement",
+    image: "/enginer.jpg",
+    summary:
+      "Sourcing of materials and equipment with a focus on quality, cost control, and on-time delivery to site.",
+    items: [
+      "Material and equipment sourcing",
+      "Vendor evaluation and bidding",
+      "Expediting and inspection",
+      "Logistics and delivery coordination",
+    ],
+  },
+  {
+    id: "construction",
+    title: "Construction",
+    image: "/enginer.jpg",
+    summary:
+      "Safe and efficient execution on site, from mobilization to mechanical completion.",
+    items: [
+      "Civil, mechanical, and electrical installation",
+      "Site management and HSE",
+      "Quality control and progress monitoring",
+      "Project management",
+    ],
+  },
+  {
+    id: "commissioning",
+    title: "Commissioning",
+    image: "/enginer.jpg",
+    summary:
+      "Systematic testing and start-up to make sure every system performs as designed before handover.",
+    items: [
+      "Pre-commissioning checks and testing",
+      "System start-up",
+      "Performance testing",
+      "Handover and documentation",
+    ],
+  },
+  {
+    id: "maintenance",
+    title: "Operation & Maintenance",
+    image: "/enginer.jpg",
+    summary:
+      "Ongoing support to keep facilities reliable, safe, and productive throughout their service life.",
+    items: [
+      "Preventive and corrective maintenance",
+      "Shutdown and turnaround support",
+      "Spare parts management",
+      "Inspection and reliability support",
+    ],
+  },
+];
+---
+
+<Layout
+  title="Business | Allpro EPC"
+  description="Allpro EPC business lines: FS/FEED, engineering, procurement, construction, commissioning, and operation & maintenance."
+>
+  <PageHeader
+    eyebrow="What We Do"
+    title="Business"
+    description="Integrated engineering, procurement, and construction services, from early study to operation."
+    image="/bg-hero.jpg"
+  />
+
+  <section class="bg-white py-20 md:py-24">
+    <div class="mx-auto flex max-w-7xl md:max-w-250 flex-col gap-20 px-6 md:gap-28">
+      {
+        services.map((service, index) => (
+          <article
+            id={service.id}
+            class="grid scroll-mt-28 items-center gap-10 md:grid-cols-12 md:gap-12"
+          >
+            <div
+              class:list={[
+                "md:col-span-5",
+              ]}
+            >
+              <img
+                src={service.image}
+                alt={service.title}
+                loading="lazy"
+                class="aspect-4/3 w-full rounded-br-3xl object-cover"
+              />
+            </div>
+
+            <div class="md:col-span-6 px-10 border-l-2 h-72">
+              <h2 class="text-3xl font-black uppercase text-slate-900 md:text-xl">
+                {service.title}
+              </h2>
+              <p class="mt-4 text-lg leading-snug text-slate-600">
+                {service.summary}
+              </p>
+              <ul class="mt-4 space-y-1 text-slate-900">
+                {service.items.map((item) => (
+                  <li class="flex gap-3">
+                    <span class="mt-3 size-2 shrink-0 rounded-full bg-green-600" aria-hidden="true" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <a href={`/services/${service.id}`}>
+                <span
+                  class="mt-3 inline-flex items-center text-slate-700 transition-colors border rounded-br-xl py-1 px-2 hover:bg-black hover:text-white"
+                >
+                  Learn More
+                  <span aria-hidden="true">→</span>
+                </span>
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</Layout>
