@@ -1,35 +1,41 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
 import PageHeader from "../components/PageHeader.astro";
+import bgHeroImg from "../assets/bg-hero.jpg";
+import enginerImg from "../assets/enginer.jpg";
 
-// TODO: replace the placeholders with real projects.
+// TODO: replace the placeholders with real projects, then remove noindex.
 // Leave a field as "" to hide it on the card.
 const projects = [
   {
+    id: "oil-gas",
     title: "Project Name 1",
-    category: "Category",
+    category: "Oil & Gas",
     client: "Client name",
     location: "Location",
     year: "2026",
-    image: "/enginer.jpg",
+    image: enginerImg,
     summary: "Short description of the project and the work that was delivered.",
   },
   {
+    id: "power",
     title: "Project Name 2",
-    category: "Category",
+    category: "Power",
     client: "Client name",
     location: "Location",
     year: "2026",
-    image: "/enginer.jpg",
+    image: enginerImg,
     summary: "Short description of the project and the work that was delivered.",
   },
   {
+    id: "industries",
     title: "Project Name 3",
-    category: "Category",
+    category: "Industrial",
     client: "Client name",
     location: "Location",
     year: "2026",
-    image: "/enginer.jpg",
+    image: enginerImg,
     summary: "Short description of the project and the work that was delivered.",
   },
 ];
@@ -37,13 +43,14 @@ const projects = [
 
 <Layout
   title="Projects | Allpro EPC"
-  description="Selected projects delivered by Allpro EPC."
+  description="Selected projects delivered by Allpro EPC across oil & gas, power, and industrial sectors."
+  noindex={true}
 >
   <PageHeader
     eyebrow="Our Work"
     title="Projects"
     description="Selected projects we have delivered for our clients."
-    image="/bg-hero.jpg"
+    image={bgHeroImg}
   />
 
   <section class="bg-white py-20 md:py-24">
@@ -51,12 +58,15 @@ const projects = [
       <ul class="grid gap-10 sm:grid-cols-2 md:grid-cols-3">
         {
           projects.map((project) => (
-            <li>
+            <li id={project.id} class="scroll-mt-28">
               <article class="group h-full">
-                <img
+                <Image
                   src={project.image}
                   alt={project.title}
+                  width={600}
+                  format="webp"
                   loading="lazy"
+                  decoding="async"
                   class="aspect-4/3 w-full rounded-br-3xl object-cover transition-transform duration-300 group-hover:scale-105"
                 />
                 {project.category && (

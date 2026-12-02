@@ -1,4 +1,6 @@
 ---
+import { SERVICES, SITE } from "../data/site";
+
 const company = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About Us" },
@@ -8,20 +10,12 @@ const company = [
   { href: "/contact", label: "Contact" },
 ];
 
-const business = [
-  { href: "/business#pipe-manufacturing", label: "Pipe & Pipe Fittings" },
-  { href: "/business#construction", label: "Construction" },
-  { href: "/business#commissioning", label: "Commissioning, QA & QC" },
-  { href: "/business#installation", label: "Heating & Geothermal" },
-];
+const business = SERVICES.map((service) => ({
+  href: `/business#${service.id}`,
+  label: service.title,
+}));
 
-// TODO: replace the placeholders with the real company data.
-const contact = {
-  address: "Bizpoint Blok Istanbul Nomor 5. Desa/Kelurahan Sukamulya, Kec. Cikupa, Kab. Tangerang, Banten, Kode Pos 15710, Indonesia",
-  phone: "+62816849705",
-  email: "info.allproepc@gmail.com",
-};
-
+const { contact } = SITE;
 const year = new Date().getFullYear();
 ---
 
@@ -33,6 +27,10 @@ const year = new Date().getFullYear();
           <img
             src="/AllProLogo.png"
             alt="Allpro EPC"
+            width="160"
+            height="56"
+            loading="lazy"
+            decoding="async"
             class="h-14 w-auto brightness-0 invert"
           />
         </a>

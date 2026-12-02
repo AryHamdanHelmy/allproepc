@@ -1,18 +1,21 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Hero from '../components/Hero.astro';
-import Business from '../components/Business.astro';
-import BusinessAreas from '../components/BusinessAreas.astro';
-import Profile from '../components/Profile.astro';
-import Client from '../components/Client.astro';
-import Contact from '../components/Contact.astro';
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import Business from "../components/Business.astro";
+import BusinessAreas from "../components/BusinessAreas.astro";
+import Profile from "../components/Profile.astro";
+import Client from "../components/Client.astro";
+import Contact from "../components/Contact.astro";
+import { SITE } from "../data/site";
+import bgHeroImg from "../assets/bg-hero.jpg";
 ---
 
-<Layout title="AllproEPC" description="AllproEPC is a leading provider of integrated engineering, procurement, construction, and maintenance solutions for the oil and gas, power, and industrial sectors. Our team of experienced professionals is dedicated to delivering innovative and cost-effective solutions that meet the unique needs of our clients. With a focus on safety, quality, and sustainability, we are committed to helping our clients achieve their goals while minimizing their environmental impact.">
+<Layout title={SITE.defaultTitle} description={SITE.defaultDescription}>
   <Hero
-    eyebrow="Welcome to AllproEPC"
+    eyebrow="Welcome to Allpro EPC"
     title="Innovative Engineering Solutions"
-    image="/bg-hero.jpg"
+    image={bgHeroImg}
+    imageAlt="Allpro EPC industrial engineering and construction site"
     ctaLabel="Get Started"
   />
   <Profile />

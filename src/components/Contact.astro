@@ -1,11 +1,9 @@
 ---
-// TODO: replace the placeholders below with the real data.
+import { SITE } from "../data/site";
+
+// TODO: configure formAction with your live form endpoint (e.g. Formspree).
 const contact = {
-  address: "Bizpoint Blok Istanbul Nomor 5. Desa/KeIurahan Sukamulya, Kec. Cikupa, Kab. Tangerang, Banten, Kode Pos : 15710, Indonesia",
-  phone: "+62816849705",
-  email: "info.allproepc@gmail.com",
-  hours: "Monday - Friday, 08:00 - 17:00",
-  // Where the form is sent (e.g. Formspree / your own endpoint).
+  ...SITE.contact,
   formAction: "#",
 };
 

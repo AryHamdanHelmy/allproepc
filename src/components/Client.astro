@@ -1,11 +1,11 @@
 ---
 const clients = [
-  { name: "Client Kensa", logo: "/ClientKensa.png" },
-  { name: "Client Name 2", logo: "/ClientLadang.png" },
-  { name: "Client Name 3", logo: "/ClientGuntner.png" },
-  { name: "Client Name 4", logo: "/ClientDetech.png" },
-  { name: "Client Name 5", logo: "/ClientTKG.png" },
-  { name: "Client Name 6", logo: "/ClientRetina.png" },
+  { name: "Kensa", logo: "/ClientKensa.png" },
+  { name: "Ladang", logo: "/ClientLadang.png" },
+  { name: "Guntner", logo: "/ClientGuntner.png" },
+  { name: "Detech", logo: "/ClientDetech.png" },
+  { name: "TKG", logo: "/ClientTKG.png" },
+  { name: "Retina", logo: "/ClientRetina.png" },
 ];
 
 // Dua salinan agar animasi bisa looping tanpa jeda
@@ -29,8 +29,11 @@ const loop = [...clients, ...clients];
               {client.logo ? (
                 <img
                   src={client.logo}
-                  alt={i >= clients.length ? "" : client.name}
+                  alt={i >= clients.length ? "" : `${client.name} logo`}
+                  width="128"
+                  height="48"
                   loading="lazy"
+                  decoding="async"
                   class="max-h-12 w-auto object-contain opacity-70 transition duration-300 hover:opacity-100"
                 />
               ) : (

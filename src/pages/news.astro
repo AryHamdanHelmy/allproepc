@@ -1,28 +1,31 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
 import PageHeader from "../components/PageHeader.astro";
+import bgHeroImg from "../assets/bg-hero.jpg";
+import enginerImg from "../assets/enginer.jpg";
 
-// TODO: replace the placeholders with real news. Use YYYY-MM-DD for the date.
+// TODO: replace the placeholders with real news, then remove noindex. Use YYYY-MM-DD for the date.
 // Set `href` to an external link or a page when the article exists; leave it "" for no link.
 const posts = [
   {
     title: "News Title 1",
     date: "2026-12-01",
-    image: "/enginer.jpg",
+    image: enginerImg,
     summary: "Short summary of the news or announcement.",
     href: "",
   },
   {
     title: "News Title 2",
     date: "2026-11-15",
-    image: "/enginer.jpg",
+    image: enginerImg,
     summary: "Short summary of the news or announcement.",
     href: "",
   },
   {
     title: "News Title 3",
     date: "2026-11-01",
-    image: "/enginer.jpg",
+    image: enginerImg,
     summary: "Short summary of the news or announcement.",
     href: "",
   },
@@ -43,12 +46,13 @@ const formatDate = (date: string) =>
 <Layout
   title="News | Allpro EPC"
   description="Latest news and announcements from Allpro EPC."
+  noindex={true}
 >
   <PageHeader
     eyebrow="Latest Updates"
     title="News"
     description="News and announcements from Allpro EPC."
-    image="/bg-hero.jpg"
+    image={bgHeroImg}
   />
 
   <section class="bg-white py-20 md:py-24">
@@ -59,10 +63,13 @@ const formatDate = (date: string) =>
             {sorted.map((post) => (
               <li>
                 <article class="group h-full">
-                  <img
+                  <Image
                     src={post.image}
                     alt={post.title}
+                    width={600}
+                    format="webp"
                     loading="lazy"
+                    decoding="async"
                     class="aspect-4/3 w-full rounded-br-3xl object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                   <time

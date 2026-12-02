@@ -2,26 +2,98 @@
 import "../styles/global.css";
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
+import { SITE } from "../data/site";
 
 interface Props {
 	title: string;
-	description: string;
+	description?: string;
+	image?: string;
+	type?: "website" | "article";
+	noindex?: boolean;
+	schema?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
 const {
 	title,
-	description = "AllproEPC",
+	description = SITE.defaultDescription,
+	image = SITE.defaultOgImage,
+	type = "website",
+	noindex = false,
+	schema,
 } = Astro.props;
+
+const siteBase = Astro.site ?? new URL(SITE.url);
+const canonicalURL = new URL(Astro.url.pathname, siteBase);
+const ogImageURL = new URL(image, siteBase);
+const logoURL = new URL(SITE.logo, siteBase);
+
+const organizationSchema = {
+	"@context": "https://schema.org",
+	"@type": ["Organization", "LocalBusiness"],
+	"@id": `${siteBase.origin}/#organization`,
+	name: SITE.name,
+	url: siteBase.origin,
+	logo: logoURL.href,
+	image: ogImageURL.href,
+	description: SITE.defaultDescription,
+	telephone: SITE.contact.phone,
+	email: SITE.contact.email,
+	openingHours: SITE.contact.openingHoursSchema,
+	address: {
+		"@type": "PostalAddress",
+		streetAddress: SITE.contact.streetAddress,
+		addressLocality: SITE.contact.locality,
+		addressRegion: SITE.contact.region,
+		postalCode: SITE.contact.postalCode,
+		addressCountry: SITE.contact.country,
+	},
+};
+
+const websiteSchema = {
+	"@context": "https://schema.org",
+	"@type": "WebSite",
+	"@id": `${siteBase.origin}/#website`,
+	name: SITE.name,
+	url: siteBase.origin,
+	publisher: {
+		"@id": `${siteBase.origin}/#organization`,
+	},
+};
+
+const extraSchemas = Array.isArray(schema) ? schema : schema ? [schema] : [];
+const allSchemas = [organizationSchema, websiteSchema, ...extraSchemas];
 ---
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="canonical" href={canonicalURL.href} />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="description" content={description} />
+		{noindex && <meta name="robots" content="noindex, nofollow" />}
+
+		<meta property="og:type" content={type} />
+		<meta property="og:site_name" content={SITE.name} />
+		<meta property="og:locale" content="en_US" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonicalURL.href} />
+		<meta property="og:image" content={ogImageURL.href} />
+
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImageURL.href} />
+
 		<title>{title}</title>
+
+		{
+			allSchemas.map((item) => (
+				<script type="application/ld+json" set:html={JSON.stringify(item)} />
+			))
+		}
 	</head>
 	<body class="bg-white text-black antialiased">
 		<Navbar />

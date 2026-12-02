@@ -1,10 +1,13 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
 import PageHeader from "../components/PageHeader.astro";
+import bgHeroImg from "../assets/bg-hero.jpg";
+import enginerImg from "../assets/enginer.jpg";
 
-// TODO: replace all placeholders below with the real company data.
+// TODO: replace all placeholders below with the real company data, then remove noindex.
 const overview = {
-  image: "/enginer.jpg",
+  image: enginerImg,
   imageAlt: "Allpro EPC team",
   title: "Who We Are",
   paragraphs: [
@@ -40,21 +43,25 @@ const values = [
 <Layout
   title="About Us | Allpro EPC"
   description="Learn about Allpro EPC: who we are, our vision and mission, and the values that guide our work."
+  noindex={true}
 >
   <PageHeader
     eyebrow="Company Profile"
     title="About Us"
     description="Get to know Allpro EPC and the values behind our work."
-    image="/bg-hero.jpg"
+    image={bgHeroImg}
   />
 
   <section class="bg-white py-20 md:py-24">
     <div class="mx-auto grid max-w-7xl md:max-w-250 gap-10 px-6 md:grid-cols-12 md:gap-12">
       <div class="md:col-span-5">
-        <img
+        <Image
           src={overview.image}
           alt={overview.imageAlt}
+          width={700}
+          format="webp"
           loading="lazy"
+          decoding="async"
           class="aspect-4/3 w-full rounded-br-3xl rounded-tl-3xl object-cover md:aspect-auto md:h-full"
         />
       </div>

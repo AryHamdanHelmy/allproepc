@@ -1,33 +1,36 @@
 ---
+import { Image } from "astro:assets";
+import enginerImg from "../assets/enginer.jpg";
+
 const sectors = [
   {
     title: "Oil & Gas",
-    image: "/enginer.jpg",
+    image: enginerImg,
     description:
-      "Solusi EPC untuk fasilitas minyak dan gas, dari perencanaan hingga pengoperasian yang aman dan efisien.",
+      "Integrated EPC and civil construction solutions for oil and gas facilities, from early planning to safe operation.",
     links: [
-      { label: "Fasilitas produksi", href: "/projects#oil-gas" },
-      { label: "Pipa & instalasi", href: "/projects#oil-gas" },
+      { label: "Production facilities", href: "/projects#oil-gas" },
+      { label: "Piping & installation", href: "/projects#oil-gas" },
     ],
   },
   {
     title: "Power",
-    image: "/enginer.jpg",
+    image: enginerImg,
     description:
-      "Pembangunan dan perawatan infrastruktur kelistrikan yang andal untuk kebutuhan industri dan komersial.",
+      "Reliable electrical infrastructure, power generation civil works, and geothermal installations for industrial needs.",
     links: [
-      { label: "Pembangkit listrik", href: "/projects#power" },
-      { label: "Jaringan & substation", href: "/projects#power" },
+      { label: "Power & geothermal plants", href: "/projects#power" },
+      { label: "Substations & grids", href: "/projects#power" },
     ],
   },
   {
-    title: "Industri",
-    image: "/enginer.jpg",
+    title: "Industrial",
+    image: enginerImg,
     description:
-      "Mendukung pabrik dan kawasan industri dengan rekayasa, pengadaan, dan konstruksi yang tepat waktu.",
+      "Supporting factories and industrial estates with precision pipe manufacturing, QA/QC commissioning, and on-time construction.",
     links: [
-      { label: "Pab & manufaktur", href: "/projects#industries" },
-      { label: "Kawasan industri", href: "/projects#industries" },
+      { label: "Plant & manufacturing", href: "/projects#industries" },
+      { label: "Industrial estates", href: "/projects#industries" },
     ],
   },
 ];
@@ -44,9 +47,13 @@ const sectors = [
         {
           sectors.map((item) => (
             <article class="w-60 shrink-0 snap-start transition-transform duration-300 hover:scale-105 md:w-[calc((100%-4rem)/3)]">
-              <img
+              <Image
                 src={item.image}
-                alt={item.title}
+                alt={`${item.title} engineering and construction`}
+                width={600}
+                format="webp"
+                loading="lazy"
+                decoding="async"
                 class="aspect-3/4 w-full h-70 rounded-br-3xl rounded-tl-3xl object-cover"
               />
               <h3 class="mt-6 text-2xl font-black uppercase text-slate-900">
@@ -72,7 +79,7 @@ const sectors = [
         }
       </div>
       <div class="mt-10 flex justify-center px-6">
-        <a href="/business"
+        <a href="/businessareas"
           class="inline-flex items-center gap-3 rounded-full border border-black/60 px-10 py-4 text-black transition-colors hover:bg-black hover:text-white">
           View More
           <span aria-hidden="true">→</span>

@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import PageHeader from "../components/PageHeader.astro";
+import bgHeroImg from "../assets/bg-hero.jpg";
 
 // Based on the registered business fields (KBLI) in the NIB.
 // Distribution of natural gas (35202) and special freight transport (49432) are
@@ -43,13 +44,13 @@ const areas = [
 
 <Layout
   title="Business Areas | Allpro EPC"
-  description="Allpro EPC business areas: pipe manufacturing, oil and gas civil construction, commissioning, QA/QC, geothermal installation, and more."
+  description="Allpro EPC registered business areas in Indonesia: pipe manufacturing, oil & gas and electrical civil construction, QA/QC commissioning, and geothermal."
 >
   <PageHeader
     eyebrow="Where We Work"
     title="Business Areas"
     description="The fields of work we are registered and ready to deliver in."
-    image="/bg-hero.jpg"
+    image={bgHeroImg}
   />
 
   <section class="bg-white py-20 md:py-24">

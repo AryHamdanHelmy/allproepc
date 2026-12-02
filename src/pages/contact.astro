@@ -2,11 +2,25 @@
 import Layout from "../layouts/Layout.astro";
 import PageHeader from "../components/PageHeader.astro";
 import Contact from "../components/Contact.astro";
+import { SITE } from "../data/site";
+import bgHeroImg from "../assets/bg-hero.jpg";
+
+const siteBase = Astro.site ?? new URL(SITE.url);
+const contactPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  name: "Contact Allpro EPC",
+  url: new URL("/contact", siteBase).href,
+  mainEntity: {
+    "@id": `${siteBase.origin}/#organization`,
+  },
+};
 ---
 
 <Layout
   title="Contact | Allpro EPC"
-  description="Contact Allpro EPC. Send us a message about your project or find our office address, phone, and email."
+  description="Contact Allpro EPC in Cikupa, Tangerang, Indonesia. Request an engineering, pipe manufacturing, construction, or commissioning consultation."
+  schema={contactPageSchema}
 >
   {/* Black wrapper so the header's rounded corner blends into the black Contact section below */}
   <div class="bg-black">
@@ -14,7 +28,7 @@ import Contact from "../components/Contact.astro";
       eyebrow="We Are Here to Help"
       title="Contact"
       description="Reach out to discuss your project or ask us a question."
-      image="/bg-hero.jpg"
+      image={bgHeroImg}
     />
   </div>
   <Contact />

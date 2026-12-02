@@ -14,9 +14,16 @@ const currentPath = Astro.url.pathname;
 ---
 
 <header class="sticky top-0 z-50 bg-white">
-  <nav class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+  <nav aria-label="Primary" class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
     <a href="/" class="flex items-center">
-      <img src="/AllProLogo.png" alt="logoAllPro" class="h-7 md:h-10"/>
+      <img
+        src="/AllProLogo.png"
+        alt="Allpro EPC"
+        width="140"
+        height="40"
+        decoding="async"
+        class="h-7 w-auto md:h-10"
+      />
     </a>
     <ul class="hidden items-center gap-6 md:flex">
       {
@@ -36,11 +43,12 @@ const currentPath = Astro.url.pathname;
       }
     </ul>
     <div>
-      <button class="hidden md:flex border text-sm rounded-full px-1 py-1">EN</button>
+      <button type="button" aria-label="Language: English" class="hidden md:flex border text-sm rounded-full px-1 py-1">EN</button>
     </div>
     <div class="flex items-center gap-4 md:hidden">
       <button
         id="menu-btn"
+        type="button"
         aria-label="Open menu"
         aria-expanded="false"
       >
@@ -51,7 +59,7 @@ const currentPath = Astro.url.pathname;
     </div>
   </nav>
 
-  <ul 
+  <ul
     id="mobile-menu"
     class="absolute inset-x-0 top-full hidden border-t border-black/20 bg-white px-6 py-4 text-left shadow-lg md:hidden">
     {

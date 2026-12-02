@@ -1,7 +1,10 @@
 ---
+import { Image } from "astro:assets";
+import enginerImg from "../assets/enginer.jpg";
+
 const profile = {
-  image: "/enginer.jpg",
-  imageAlt: "Allpro EPC engineering team",
+  image: enginerImg,
+  imageAlt: "Allpro EPC engineering team on site",
   lead: "Allpro EPC delivers integrated engineering, procurement, construction, and maintenance solutions, from early planning through safe and efficient operation.",
   ctaLabel: "Learn More",
   ctaHref: "/about",
@@ -11,11 +14,16 @@ const profile = {
 <div class="bg-black">
   <section class="md:rounded-tl-[40px] md:rounded-br-[40px] bg-white py-20 md:py-24">
     <h2 class="sr-only">About Allpro EPC</h2>
+
     <div class="mx-auto grid max-w-7xl gap-10 px-6 md:max-w-250 md:grid-cols-12 md:gap-12">
       <div class="md:col-span-5">
-        <img
+        <Image
           src={profile.image}
           alt={profile.imageAlt}
+          width={800}
+          format="webp"
+          loading="lazy"
+          decoding="async"
           class="aspect-4/3 w-full rounded-br-3xl hover:scale-105 transition-transform duration-300 rounded-tl-3xl object-cover md:h-120 md:aspect-auto"
         />
       </div>

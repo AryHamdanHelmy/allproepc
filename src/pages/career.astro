@@ -1,8 +1,9 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import PageHeader from "../components/PageHeader.astro";
+import bgHeroImg from "../assets/bg-hero.jpg";
 
-// TODO: replace the placeholders with the real data.
+// TODO: replace the placeholders with the real data, then remove noindex.
 // Applications are sent by email. Set the address that receives them.
 const applyEmail = "career@yourdomain.com";
 
@@ -29,12 +30,13 @@ const mailto = (title: string) =>
 <Layout
   title="Career | Allpro EPC"
   description="Join the Allpro EPC team. See our open positions and how to apply."
+  noindex={true}
 >
   <PageHeader
     eyebrow="Join Us"
     title="Career"
     description="Build your career with a team that delivers engineering solutions."
-    image="/bg-hero.jpg"
+    image={bgHeroImg}
   />
 
   <section class="bg-white py-20 md:py-24">

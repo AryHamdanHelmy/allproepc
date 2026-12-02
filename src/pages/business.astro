@@ -1,116 +1,104 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
 import PageHeader from "../components/PageHeader.astro";
+import { SERVICES, SITE } from "../data/site";
+import bgHeroImg from "../assets/bg-hero.jpg";
+import pipingImg from "../assets/piping.jpeg";
+import enginerImg from "../assets/enginer.jpg";
 
-// Based on the registered business fields (KBLI) in the NIB.
-// TODO: replace the images with real photos.
-const services = [
-  {
-    id: "pipe-manufacturing",
-    title: "Pipe & Pipe Fittings",
-    image: "/enginer.jpg",
-    summary:
-      "Manufacturing of steel and iron pipes and pipe fittings for industrial use.",
-    items: [
-      "Seamless and welded pipe",
-      "Threaded seamless pipe, casing, and tubing",
-       "Line pipe",
-    ],
-  },
-  {
-    id: "construction",
-    title: "Construction",
-    image: "/enginer.jpg",
-    summary:
-      "Civil construction works for oil and gas, electrical, waste treatment, and telecommunication infrastructure.",
-    items: [
-      "Oil and gas civil construction",
-      "Electrical civil construction",
-      "Dredging",
-    ],
-  },
-  {
-    id: "commissioning",
-    title: "Commissioning, QA & QC",
-    image: "/enginer.jpg",
-    summary:
-      "Commissioning of industrial processes, supported by quality assurance and quality control.",
-    items: [
-      "Industrial process commissioning",
-      "Quality assurance (QA)",
-      "Quality control (QC)"
-    ],
-  },
-  {
-    id: "installation",
-    title: "Heating & Geothermal Installation",
-    image: "/enginer.jpg",
-    summary: "Installation of heating systems and geothermal facilities.",
-    items: ["Heating system installation", "Geothermal facility installation"],
-  },
-];
+// TODO: replace the shared engineering photo with dedicated project photos per service.
+const serviceImages = {
+  "pipe-manufacturing": pipingImg,
+  construction: enginerImg,
+  commissioning: enginerImg,
+  installation: enginerImg,
+} as const;
+
+const siteBase = Astro.site ?? new URL(SITE.url);
+const servicesSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Allpro EPC Business Services",
+  itemListElement: SERVICES.map((service, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    item: {
+      "@type": "Service",
+      name: service.title,
+      description: service.summary,
+      url: new URL(`/services/${service.id}`, siteBase).href,
+      provider: {
+        "@id": `${siteBase.origin}/#organization`,
+      },
+    },
+  })),
+};
 ---
 
 <Layout
   title="Business | Allpro EPC"
-  description="Allpro EPC business lines: pipe and pipe fittings manufacturing, construction, commissioning, QA/QC, and heating and geothermal installation."
+  description="Explore Allpro EPC services: steel pipe & fittings manufacturing, oil & gas and electrical civil construction, QA/QC commissioning, and geothermal installation."
+  schema={servicesSchema}
 >
   <PageHeader
     eyebrow="What We Do"
     title="Business"
     description="Industrial manufacturing, construction, installation, and commissioning services."
-    image="/bg-hero.jpg"
+    image={bgHeroImg}
   />
 
   <section class="bg-white py-20 md:py-24">
     <div class="mx-auto flex max-w-7xl md:max-w-250 flex-col gap-20 px-6 md:gap-28">
       {
-        services.map((service, index) => (
-          <article
-            id={service.id}
-            class="grid scroll-mt-28 items-center gap-10 md:grid-cols-12 md:gap-12"
-          >
-            <div
-              class:list={[
-                "md:col-span-5",
-              ]}
+        SERVICES.map((service) => {
+          const img = serviceImages[service.id as keyof typeof serviceImages] ?? enginerImg;
+          return (
+            <article
+              id={service.id}
+              class="grid scroll-mt-28 items-center gap-10 md:grid-cols-12 md:gap-12"
             >
-              <img
-                src={service.image}
-                alt={service.title}
-                loading="lazy"
-                class="aspect-4/3 w-full rounded-br-3xl object-cover"
-              />
-            </div>
+              <div class="md:col-span-5">
+                <Image
+                  src={img}
+                  alt={service.title}
+                  width={700}
+                  format="webp"
+                  loading="lazy"
+                  decoding="async"
+                  class="aspect-4/3 w-full rounded-br-3xl object-cover"
+                />
+              </div>
 
-            <div class="flex flex-col border-l-2 px-10 md:col-span-6 md:h-70">
-              <div class="md:min-h-28">
-                <h2 class="text-3xl font-black uppercase text-slate-900 md:text-xl">
+              <div class="flex flex-col border-l-2 px-10 md:col-span-6 md:h-70">
+                <div class="md:min-h-28">
+                  <h2 class="text-3xl font-black uppercase text-slate-900 md:text-xl">
                     {service.title}
-                </h2>
-                <p class="mt-4 text-lg leading-snug text-slate-600">
+                  </h2>
+                  <p class="mt-4 text-lg leading-snug text-slate-600">
                     {service.summary}
-                </p>
+                  </p>
                 </div>
                 <ul class="mt-4 space-y-1 text-slate-900">
-                {service.items.map((item) => (
-                  <li class="flex gap-3">
-                    <span class="mt-3 size-2 shrink-0 rounded-full bg-green-600" aria-hidden="true" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <a href={`/services/${service.id}`}>
-                <span
-                  class="mt-3 inline-flex items-center text-slate-700 transition-colors border rounded-br-xl py-1 px-2 hover:bg-black hover:text-white"
-                >
-                  Learn More
-                  <span aria-hidden="true">→</span>
-                </span>
-              </a>
-            </div>
-          </article>
-        ))
+                  {service.items.map((item) => (
+                    <li class="flex gap-3">
+                      <span class="mt-3 size-2 shrink-0 rounded-full bg-green-600" aria-hidden="true" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <a href={`/services/${service.id}`}>
+                  <span
+                    class="mt-3 inline-flex items-center text-slate-700 transition-colors border rounded-br-xl py-1 px-2 hover:bg-black hover:text-white"
+                  >
+                    Learn More
+                    <span aria-hidden="true">→</span>
+                  </span>
+                </a>
+              </div>
+            </article>
+          );
+        })
       }
     </div>
   </section>

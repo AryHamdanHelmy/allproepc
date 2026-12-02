@@ -1,0 +1,123 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../../layouts/Layout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import { SERVICES, SITE, type ServiceItem } from "../../data/site";
+import bgHeroImg from "../../assets/bg-hero.jpg";
+import pipingImg from "../../assets/piping.jpeg";
+import enginerImg from "../../assets/enginer.jpg";
+
+export function getStaticPaths() {
+  return SERVICES.map((service) => ({
+    params: { id: service.id },
+    props: { service },
+  }));
+}
+
+interface Props {
+  service: ServiceItem;
+}
+
+const { service } = Astro.props;
+
+const serviceImages = {
+  "pipe-manufacturing": pipingImg,
+  construction: enginerImg,
+  commissioning: enginerImg,
+  installation: enginerImg,
+} as const;
+
+const heroImage = serviceImages[service.id as keyof typeof serviceImages] ?? enginerImg;
+
+const siteBase = Astro.site ?? new URL(SITE.url);
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: service.title,
+  description: service.seoDescription,
+  url: new URL(`/services/${service.id}`, siteBase).href,
+  areaServed: {
+    "@type": "Country",
+    name: "Indonesia",
+  },
+  provider: {
+    "@id": `${siteBase.origin}/#organization`,
+  },
+};
+---
+
+<Layout
+  title={service.seoTitle}
+  description={service.seoDescription}
+  schema={serviceSchema}
+>
+  <PageHeader
+    eyebrow="Service Scope"
+    title={service.title}
+    description={service.summary}
+    image={bgHeroImg}
+  />
+
+  <section class="bg-white py-20 md:py-24">
+    <div class="mx-auto grid max-w-7xl gap-12 px-6 md:max-w-250 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <Image
+          src={heroImage}
+          alt={service.title}
+          width={700}
+          format="webp"
+          loading="lazy"
+          decoding="async"
+          class="aspect-4/3 w-full rounded-tl-3xl rounded-br-3xl object-cover"
+        />
+      </div>
+
+      <div class="md:col-span-7">
+        <h2 class="text-3xl font-black uppercase text-slate-900">Overview</h2>
+        <p class="mt-4 text-lg leading-relaxed text-slate-600">
+          {service.overview}
+        </p>
+
+        <h3 class="mt-8 text-xl font-bold uppercase text-slate-900">Key Capabilities</h3>
+        <ul class="mt-4 space-y-2 text-slate-700">
+          {
+            service.items.map((item) => (
+              <li class="flex gap-3">
+                <span class="mt-2.5 size-2 shrink-0 rounded-full bg-green-600" aria-hidden="true" />
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+
+        <h3 class="mt-8 text-xl font-bold uppercase text-slate-900">Deliverables</h3>
+        <ul class="mt-4 space-y-2 text-slate-700">
+          {
+            service.deliverables.map((item) => (
+              <li class="flex gap-3">
+                <span class="mt-2.5 size-2 shrink-0 rounded-full bg-slate-900" aria-hidden="true" />
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="mt-10 flex flex-wrap gap-4">
+          <a
+            href="/contact"
+            class="inline-flex items-center gap-2 rounded-br-3xl border border-black bg-black px-8 py-3 font-medium text-white transition-colors hover:bg-white hover:text-black"
+          >
+            Request Consultation
+            <span aria-hidden="true">→</span>
+          </a>
+          <a
+            href="/business"
+            class="inline-flex items-center gap-2 rounded-full border border-slate-400 px-8 py-3 text-slate-700 transition-colors hover:border-black hover:text-black"
+          >
+            All Services
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
