@@ -27,8 +27,9 @@ Dokumen ini merangkum struktur halaman, komponen, konfigurasi SEO, aset, serta c
 | Rute | File | Indexable | Deskripsi |
 | :--- | :--- | :---: | :--- |
 | `/` | [src/pages/index.astro](./src/pages/index.astro) | Ya | Halaman utama (`Hero`, `Profile`, `Business`, `BusinessAreas`, `Contact`, `Client`) dengan metadata ber-keyword dan hero LCP teroptimasi. |
-| `/business` | [src/pages/business.astro](./src/pages/business.astro) | Ya | 4 lini layanan KBLI (`#pipe-manufacturing`, `#construction`, `#commissioning`, `#installation`) + JSON-LD `ItemList`/`Service`. |
-| `/services/[id]` | [src/pages/services/[id].astro](./src/pages/services/%5Bid%5D.astro) | Ya | Halaman detail statis untuk tiap layanan (`getStaticPaths()`) + JSON-LD `Service` dan CTA ke `/contact`. |
+| `/business` | [src/pages/business.astro](./src/pages/business.astro) | Ya | 4 lini layanan KBLI (`#pipe-manufacturing`, `#construction`, `#commissioning`, `#installation`), navigasi cepat antar bagian, dan tombol *Learn More* ke `/services/[id]`. |
+| `/services` | [src/pages/services/index.astro](./src/pages/services/index.astro) | Ya | Direktori seluruh layanan yang terhubung ke halaman detail masing-masing layanan. |
+| `/services/[id]` | [src/pages/services/[id].astro](./src/pages/services/%5Bid%5D.astro) | Ya | Halaman detail statis untuk tiap layanan (`getStaticPaths()`), breadcrumb `Home / Business / {title}`, navigasi *Other Services*, JSON-LD `Service`, dan CTA ke `/contact`. |
 | `/businessareas` | [src/pages/businessareas.astro](./src/pages/businessareas.astro) | Ya | 8 bidang usaha terdaftar (KBLI di NIB) dalam grid bernomor `01`–`08`. |
 | `/contact` | [src/pages/contact.astro](./src/pages/contact.astro) | Ya | Halaman kontak dengan JSON-LD `ContactPage` dan komponen `Contact`. |
 | `/about` | [src/pages/about.astro](./src/pages/about.astro) | `noindex` sementara | Profil perusahaan (*Who We Are*, statistik, *Vision & Mission*, *Our Values*) — masih berisi placeholder. |

@@ -26,6 +26,7 @@ allproepc/
 │   │   └── Layout.astro    # Layout dasar HTML, SEO meta tags, Open Graph, canonical, dan JSON-LD Schema.org
 │   ├── pages/
 │   │   ├── services/
+│   │   │   ├── index.astro     # Halaman direktori layanan (/services)
 │   │   │   └── [id].astro      # Halaman detail tiap layanan (/services/*)
 │   │   ├── index.astro         # Halaman utama (/)
 │   │   ├── about.astro         # Halaman profil perusahaan (/about)
@@ -95,6 +96,7 @@ allproepc/
 - `/` — Beranda (`Hero`, `Profile`, `Business`, `BusinessAreas`, `Contact`, `Client`)
 - `/about` — *About Us* (*Who We Are*, statistik perusahaan, visi & misi, dan *Our Values*)
 - `/business` — *Business* (Lini layanan: *Pipe & Pipe Fittings*, *Construction*, *Commissioning, QA & QC*, dan *Heating & Geothermal Installation*)
+- `/services` — *Services* (Direktori layanan lengkap yang terhubung ke halaman detail tiap layanan)
 - `/services/[id]` — Halaman detail layanan (`/services/pipe-manufacturing`, `/services/construction`, `/services/commissioning`, `/services/installation`)
 - `/businessareas` — *Business Areas* (8 bidang usaha terdaftar berdasarkan KBLI pada NIB)
 - `/projects` — *Projects* (Portofolio proyek perusahaan dengan anchor `#oil-gas`, `#power`, `#industries`)

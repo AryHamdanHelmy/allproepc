@@ -1,7 +1,13 @@
+import type { ImageMetadata } from "astro";
+import pipingImg from "../assets/piping.jpeg";
+import enginerImg from "../assets/enginer.jpg";
+
 export interface ServiceItem {
   id: string;
   title: string;
   shortTitle: string;
+  cardLinkLabel: string;
+  image: ImageMetadata;
   summary: string;
   items: string[];
   seoTitle: string;
@@ -33,11 +39,14 @@ export const SITE = {
   },
 } as const;
 
+// TODO: replace enginerImg with dedicated project photos for construction, commissioning, and installation.
 export const SERVICES: ServiceItem[] = [
   {
     id: "pipe-manufacturing",
     title: "Pipe & Pipe Fittings",
     shortTitle: "Pipe & Fittings",
+    cardLinkLabel: "Pipe manufacturing",
+    image: pipingImg,
     summary:
       "Manufacturing of steel and iron pipes and pipe fittings for industrial use.",
     items: [
@@ -61,6 +70,8 @@ export const SERVICES: ServiceItem[] = [
     id: "construction",
     title: "Construction",
     shortTitle: "Construction",
+    cardLinkLabel: "Civil construction",
+    image: enginerImg,
     summary:
       "Civil construction works for oil and gas, electrical, waste treatment, and telecommunication infrastructure.",
     items: [
@@ -84,6 +95,8 @@ export const SERVICES: ServiceItem[] = [
     id: "commissioning",
     title: "Commissioning, QA & QC",
     shortTitle: "Commissioning",
+    cardLinkLabel: "QA & QC",
+    image: enginerImg,
     summary:
       "Commissioning of industrial processes, supported by quality assurance and quality control.",
     items: [
@@ -107,6 +120,8 @@ export const SERVICES: ServiceItem[] = [
     id: "installation",
     title: "Heating & Geothermal Installation",
     shortTitle: "Installation",
+    cardLinkLabel: "Heating & geothermal",
+    image: enginerImg,
     summary: "Installation of heating systems and geothermal facilities.",
     items: [
       "Heating system installation",
