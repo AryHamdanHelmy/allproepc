@@ -2,45 +2,19 @@
 import Layout from "../layouts/Layout.astro";
 import PageHeader from "../components/PageHeader.astro";
 
-// TODO: replace the placeholder copy and images with the real content.
+// Based on the registered business fields (KBLI) in the NIB.
+// TODO: replace the images with real photos.
 const services = [
   {
-    id: "fs-feed",
-    title: "FS/FEED",
+    id: "pipe-manufacturing",
+    title: "Pipe & Pipe Fittings",
     image: "/enginer.jpg",
     summary:
-      "Feasibility Study and Front-End Engineering to define the project scope, cost, and schedule before investment decisions are made.",
+      "Manufacturing of steel and iron pipes and pipe fittings for industrial use.",
     items: [
-      "Technical and economic feasibility assessment",
-      "Conceptual and basic design",
-      "Cost estimation and project scheduling",
-      "Risk and constraint evaluation",
-    ],
-  },
-  {
-    id: "engineering",
-    title: "Engineering",
-    image: "/enginer.jpg",
-    summary:
-      "Detailed engineering that turns the approved design basis into construction-ready drawings, specifications, and documents.",
-    items: [
-      "Detailed design across all disciplines",
-      "3D modeling and design review",
-      "Technical specifications and datasheets",
-      "Engineering documentation and as-built records",
-    ],
-  },
-  {
-    id: "procurement",
-    title: "Procurement",
-    image: "/enginer.jpg",
-    summary:
-      "Sourcing of materials and equipment with a focus on quality, cost control, and on-time delivery to site.",
-    items: [
-      "Material and equipment sourcing",
-      "Vendor evaluation and bidding",
-      "Expediting and inspection",
-      "Logistics and delivery coordination",
+      "Seamless and welded pipe",
+      "Threaded seamless pipe, casing, and tubing",
+       "Line pipe",
     ],
   },
   {
@@ -48,51 +22,43 @@ const services = [
     title: "Construction",
     image: "/enginer.jpg",
     summary:
-      "Safe and efficient execution on site, from mobilization to mechanical completion.",
+      "Civil construction works for oil and gas, electrical, waste treatment, and telecommunication infrastructure.",
     items: [
-      "Civil, mechanical, and electrical installation",
-      "Site management and HSE",
-      "Quality control and progress monitoring",
-      "Project management",
+      "Oil and gas civil construction",
+      "Electrical civil construction",
+      "Dredging",
     ],
   },
   {
     id: "commissioning",
-    title: "Commissioning",
+    title: "Commissioning, QA & QC",
     image: "/enginer.jpg",
     summary:
-      "Systematic testing and start-up to make sure every system performs as designed before handover.",
+      "Commissioning of industrial processes, supported by quality assurance and quality control.",
     items: [
-      "Pre-commissioning checks and testing",
-      "System start-up",
-      "Performance testing",
-      "Handover and documentation",
+      "Industrial process commissioning",
+      "Quality assurance (QA)",
+      "Quality control (QC)"
     ],
   },
   {
-    id: "maintenance",
-    title: "Operation & Maintenance",
+    id: "installation",
+    title: "Heating & Geothermal Installation",
     image: "/enginer.jpg",
-    summary:
-      "Ongoing support to keep facilities reliable, safe, and productive throughout their service life.",
-    items: [
-      "Preventive and corrective maintenance",
-      "Shutdown and turnaround support",
-      "Spare parts management",
-      "Inspection and reliability support",
-    ],
+    summary: "Installation of heating systems and geothermal facilities.",
+    items: ["Heating system installation", "Geothermal facility installation"],
   },
 ];
 ---
 
 <Layout
   title="Business | Allpro EPC"
-  description="Allpro EPC business lines: FS/FEED, engineering, procurement, construction, commissioning, and operation & maintenance."
+  description="Allpro EPC business lines: pipe and pipe fittings manufacturing, construction, commissioning, QA/QC, and heating and geothermal installation."
 >
   <PageHeader
     eyebrow="What We Do"
     title="Business"
-    description="Integrated engineering, procurement, and construction services, from early study to operation."
+    description="Industrial manufacturing, construction, installation, and commissioning services."
     image="/bg-hero.jpg"
   />
 
@@ -117,14 +83,16 @@ const services = [
               />
             </div>
 
-            <div class="md:col-span-6 px-10 border-l-2 h-72">
-              <h2 class="text-3xl font-black uppercase text-slate-900 md:text-xl">
-                {service.title}
-              </h2>
-              <p class="mt-4 text-lg leading-snug text-slate-600">
-                {service.summary}
-              </p>
-              <ul class="mt-4 space-y-1 text-slate-900">
+            <div class="flex flex-col border-l-2 px-10 md:col-span-6 md:h-70">
+              <div class="md:min-h-28">
+                <h2 class="text-3xl font-black uppercase text-slate-900 md:text-xl">
+                    {service.title}
+                </h2>
+                <p class="mt-4 text-lg leading-snug text-slate-600">
+                    {service.summary}
+                </p>
+                </div>
+                <ul class="mt-4 space-y-1 text-slate-900">
                 {service.items.map((item) => (
                   <li class="flex gap-3">
                     <span class="mt-3 size-2 shrink-0 rounded-full bg-green-600" aria-hidden="true" />

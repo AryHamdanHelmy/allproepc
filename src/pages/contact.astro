@@ -1,0 +1,21 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Contact from "../components/Contact.astro";
+---
+
+<Layout
+  title="Contact | Allpro EPC"
+  description="Contact Allpro EPC. Send us a message about your project or find our office address, phone, and email."
+>
+  {/* Black wrapper so the header's rounded corner blends into the black Contact section below */}
+  <div class="bg-black">
+    <PageHeader
+      eyebrow="We Are Here to Help"
+      title="Contact"
+      description="Reach out to discuss your project or ask us a question."
+      image="/bg-hero.jpg"
+    />
+  </div>
+  <Contact />
+</Layout>

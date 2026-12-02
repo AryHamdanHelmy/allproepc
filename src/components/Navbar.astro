@@ -14,18 +14,18 @@ const currentPath = Astro.url.pathname;
 ---
 
 <header class="sticky top-0 z-50 bg-white">
-  <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 md:py-8">
-    <a href="/" class="flex item-center">
+  <nav class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+    <a href="/" class="flex items-center">
       <img src="/AllProLogo.png" alt="logoAllPro" class="h-7 md:h-10"/>
     </a>
-    <ul class="hidden items-center gap-8 md:flex">
+    <ul class="hidden items-center gap-6 md:flex">
       {
         links.map((link) => (
           <li>
             <a
               href={link.href}
               class:list={[
-                "text-xl font-normal transition-colors hover:text-blue-700 hover:border-b-2 py-2 hover:border-blue-700",
+                "text-base font-normal transition-colors hover:text-blue-700 hover:border-b-2 py-2 hover:border-blue-700",
                 currentPath === link.href ? "text-blue-600 border-b-2" : "text-gray-700",
               ]}
             >

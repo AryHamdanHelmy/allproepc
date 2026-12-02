@@ -1,6 +1,4 @@
 ---
-// Put client logos in public/clients/ and set `logo` to e.g. "/clients/pertamina.png".
-// While `logo` is empty, the tile shows the client name as text.
 const clients = [
   { name: "Client Kensa", logo: "/ClientKensa.png" },
   { name: "Client Name 2", logo: "/ClientLadang.png" },
@@ -9,6 +7,9 @@ const clients = [
   { name: "Client Name 5", logo: "/ClientTKG.png" },
   { name: "Client Name 6", logo: "/ClientRetina.png" },
 ];
+
+// Dua salinan agar animasi bisa looping tanpa jeda
+const loop = [...clients, ...clients];
 ---
 
 <section class="bg-white pb-20 pt-16 md:pb-24">
@@ -17,25 +18,59 @@ const clients = [
       Our Clients
     </h2>
 
-    <ul class="grid grid-cols-2 gap-4 px-6 sm:grid-cols-3 md:gap-6 lg:grid-cols-6">
-      {
-        clients.map((client) => (
-          <li class="flex h-24 items-center hover:scale-105 justify-center rounded-tl-2xl rounded-br-2xl border border-slate-200 px-4 transition-colors duration-300 hover:border-blue-600">
-            {client.logo ? (
-              <img
-                src={client.logo}
-                alt={client.name}
-                loading="lazy"
-                class="max-h-12 w-auto object-contain opacity-70 transition duration-300 hover:opacity-100"
-              />
-            ) : (
-              <span class="text-center text-sm font-semibold text-slate-400">
-                {client.name}
-              </span>
-            )}
-          </li>
-        ))
-      }
-    </ul>
+    <div class="client-marquee overflow-hidden py-3">
+      <ul class="client-track flex w-max">
+        {
+          loop.map((client, i) => (
+            <li
+              aria-hidden={i >= clients.length ? "true" : undefined}
+              class="mr-4 flex h-24 w-40 shrink-0 items-center justify-center rounded-tl-2xl rounded-br-2xl border border-slate-200 px-4 transition duration-300 hover:scale-105 hover:border-blue-600 md:mr-6"
+            >
+              {client.logo ? (
+                <img
+                  src={client.logo}
+                  alt={i >= clients.length ? "" : client.name}
+                  loading="lazy"
+                  class="max-h-12 w-auto object-contain opacity-70 transition duration-300 hover:opacity-100"
+                />
+              ) : (
+                <span class="text-center text-sm font-semibold text-slate-400">
+                  {client.name}
+                </span>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
   </div>
 </section>
+
+<style>
+  .client-marquee {
+    /* efek pudar di sisi kiri & kanan */
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  }
+
+  .client-track {
+    animation: client-scroll-left 30s linear infinite;
+  }
+
+  /* berhenti saat di-hover */
+  .client-marquee:hover .client-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes client-scroll-left {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* hormati pengguna yang mematikan animasi */
+  @media (prefers-reduced-motion: reduce) {
+    .client-track {
+      animation: none;
+    }
+  }
+</style>
