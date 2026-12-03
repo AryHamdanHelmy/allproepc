@@ -1,42 +1,25 @@
 ---
 import { Image } from "astro:assets";
-import Layout from "../layouts/Layout.astro";
-import PageHeader from "../components/PageHeader.astro";
-import bgHeroImg from "../assets/bg-hero.jpg";
-import enginerImg from "../assets/enginer.jpg";
+import Layout from "../../layouts/Layout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import { UI, getLangFromParam, getStaticLangPaths } from "../../i18n/translations";
+import bgHeroImg from "../../assets/bg-hero.jpg";
+import enginerImg from "../../assets/enginer.jpg";
 
-// TODO: replace the placeholders with real news, then remove noindex. Use YYYY-MM-DD for the date.
-// Set `href` to an external link or a page when the article exists; leave it "" for no link.
-const posts = [
-  {
-    title: "News Title 1",
-    date: "2026-12-01",
-    image: enginerImg,
-    summary: "Short summary of the news or announcement.",
-    href: "",
-  },
-  {
-    title: "News Title 2",
-    date: "2026-11-15",
-    image: enginerImg,
-    summary: "Short summary of the news or announcement.",
-    href: "",
-  },
-  {
-    title: "News Title 3",
-    date: "2026-11-01",
-    image: enginerImg,
-    summary: "Short summary of the news or announcement.",
-    href: "",
-  },
-];
+export function getStaticPaths() {
+  return getStaticLangPaths();
+}
 
-const sorted = [...posts].sort(
+const lang = getLangFromParam(Astro.params.lang);
+const t = UI[lang].pages.news;
+
+// TODO: replace placeholders in src/i18n/translations.ts with real news, then remove noindex.
+const sorted = [...t.posts].sort(
   (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
 );
 
 const formatDate = (date: string) =>
-  new Date(date).toLocaleDateString("en-US", {
+  new Date(date).toLocaleDateString(t.locale, {
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -44,14 +27,16 @@ const formatDate = (date: string) =>
 ---
 
 <Layout
-  title="News | Allpro EPC"
-  description="Latest news and announcements from Allpro EPC."
+  lang={lang}
+  title={t.seoTitle}
+  description={t.seoDescription}
   noindex={true}
 >
   <PageHeader
-    eyebrow="Latest Updates"
-    title="News"
-    description="News and announcements from Allpro EPC."
+    lang={lang}
+    eyebrow={t.eyebrow}
+    title={t.title}
+    description={t.description}
     image={bgHeroImg}
   />
 
@@ -64,7 +49,7 @@ const formatDate = (date: string) =>
               <li>
                 <article class="group h-full">
                   <Image
-                    src={post.image}
+                    src={enginerImg}
                     alt={post.title}
                     width={600}
                     format="webp"
@@ -87,7 +72,7 @@ const formatDate = (date: string) =>
                       href={post.href}
                       class="mt-4 inline-flex items-center gap-2 text-slate-700 transition-colors hover:text-green-600"
                     >
-                      Read More
+                      {t.readMore}
                       <span aria-hidden="true">→</span>
                     </a>
                   )}
@@ -96,7 +81,7 @@ const formatDate = (date: string) =>
             ))}
           </ul>
         ) : (
-          <p class="text-lg text-slate-600">No news yet. Please check back soon.</p>
+          <p class="text-lg text-slate-600">{t.empty}</p>
         )
       }
     </div>

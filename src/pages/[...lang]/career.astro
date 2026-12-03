@@ -1,54 +1,47 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import PageHeader from "../components/PageHeader.astro";
-import bgHeroImg from "../assets/bg-hero.jpg";
+import Layout from "../../layouts/Layout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import { UI, getLangFromParam, getStaticLangPaths } from "../../i18n/translations";
+import bgHeroImg from "../../assets/bg-hero.jpg";
+
+export function getStaticPaths() {
+  return getStaticLangPaths();
+}
+
+const lang = getLangFromParam(Astro.params.lang);
+const t = UI[lang].pages.career;
 
 // TODO: replace the placeholders with the real data, then remove noindex.
-// Applications are sent by email. Set the address that receives them.
 const applyEmail = "career@yourdomain.com";
-
-// Leave the array empty ([]) when there are no open positions.
-const vacancies = [
-  {
-    title: "Position Title 1",
-    type: "Full-time",
-    location: "Location",
-    summary: "Short description of the role and the main requirements.",
-  },
-  {
-    title: "Position Title 2",
-    type: "Full-time",
-    location: "Location",
-    summary: "Short description of the role and the main requirements.",
-  },
-];
 
 const mailto = (title: string) =>
   `mailto:${applyEmail}?subject=${encodeURIComponent(`Application: ${title}`)}`;
 ---
 
 <Layout
-  title="Career | Allpro EPC"
-  description="Join the Allpro EPC team. See our open positions and how to apply."
+  lang={lang}
+  title={t.seoTitle}
+  description={t.seoDescription}
   noindex={true}
 >
   <PageHeader
-    eyebrow="Join Us"
-    title="Career"
-    description="Build your career with a team that delivers engineering solutions."
+    lang={lang}
+    eyebrow={t.eyebrow}
+    title={t.title}
+    description={t.description}
     image={bgHeroImg}
   />
 
   <section class="bg-white py-20 md:py-24">
     <div class="mx-auto max-w-7xl px-6 md:max-w-250">
       <h2 class="text-3xl font-black uppercase text-slate-900 md:text-4xl">
-        Open Positions
+        {t.openPositions}
       </h2>
 
       {
-        vacancies.length > 0 ? (
+        t.vacancies.length > 0 ? (
           <ul class="mt-10 border-b border-slate-200">
-            {vacancies.map((job) => (
+            {t.vacancies.map((job) => (
               <li class="flex flex-col gap-6 border-t border-slate-200 py-8 md:flex-row md:items-center md:justify-between">
                 <div class="md:max-w-xl">
                   <h3 class="text-xl font-bold text-slate-900">{job.title}</h3>
@@ -61,7 +54,7 @@ const mailto = (title: string) =>
                   href={mailto(job.title)}
                   class="inline-flex shrink-0 items-center gap-2 self-start rounded-br-xl border border-slate-400 px-6 py-3 text-slate-700 transition-colors hover:border-black hover:bg-black hover:text-white md:self-auto"
                 >
-                  Apply
+                  {t.apply}
                   <span aria-hidden="true">→</span>
                 </a>
               </li>
@@ -70,8 +63,7 @@ const mailto = (title: string) =>
         ) : (
           <div class="mt-10 rounded-tl-2xl rounded-br-2xl border border-slate-200 p-8">
             <p class="text-lg text-slate-600">
-              There are no open positions right now. You are welcome to send
-              your CV and we will keep it on file.
+              {t.noOpenings}
             </p>
             <a
               href={`mailto:${applyEmail}`}
@@ -84,9 +76,9 @@ const mailto = (title: string) =>
       }
 
       {
-        vacancies.length > 0 && (
+        t.vacancies.length > 0 && (
           <p class="mt-8 text-slate-600">
-            Do not see a role that fits? Send your CV to{" "}
+            {t.sendCvPrompt}{" "}
             <a href={`mailto:${applyEmail}`} class="font-medium text-green-600 hover:text-green-800">
               {applyEmail}
             </a>

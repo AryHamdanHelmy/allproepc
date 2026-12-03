@@ -2,7 +2,8 @@
 import "../styles/global.css";
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
-import { SITE } from "../data/site";
+import { SITE, type Lang } from "../data/site";
+import { getLangFromUrl, localizePath } from "../i18n/translations";
 
 interface Props {
 	title: string;
@@ -10,20 +11,27 @@ interface Props {
 	image?: string;
 	type?: "website" | "article";
 	noindex?: boolean;
+	lang?: Lang;
 	schema?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
+const detectedLang = getLangFromUrl(Astro.url);
+
 const {
 	title,
-	description = SITE.defaultDescription,
+	description,
 	image = SITE.defaultOgImage,
 	type = "website",
 	noindex = false,
+	lang = detectedLang,
 	schema,
 } = Astro.props;
 
+const resolvedDescription = description ?? SITE.defaultDescription[lang];
 const siteBase = Astro.site ?? new URL(SITE.url);
 const canonicalURL = new URL(Astro.url.pathname, siteBase);
+const enURL = new URL(localizePath(Astro.url.pathname, "en"), siteBase);
+const idURL = new URL(localizePath(Astro.url.pathname, "id"), siteBase);
 const ogImageURL = new URL(image, siteBase);
 const logoURL = new URL(SITE.logo, siteBase);
 
@@ -35,7 +43,7 @@ const organizationSchema = {
 	url: siteBase.origin,
 	logo: logoURL.href,
 	image: ogImageURL.href,
-	description: SITE.defaultDescription,
+	description: SITE.defaultDescription[lang],
 	telephone: SITE.contact.phone,
 	email: SITE.contact.email,
 	openingHours: SITE.contact.openingHoursSchema,
@@ -55,6 +63,7 @@ const websiteSchema = {
 	"@id": `${siteBase.origin}/#website`,
 	name: SITE.name,
 	url: siteBase.origin,
+	inLanguage: lang === "id" ? "id-ID" : "en-US",
 	publisher: {
 		"@id": `${siteBase.origin}/#organization`,
 	},
@@ -64,27 +73,37 @@ const extraSchemas = Array.isArray(schema) ? schema : schema ? [schema] : [];
 const allSchemas = [organizationSchema, websiteSchema, ...extraSchemas];
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="canonical" href={canonicalURL.href} />
+		{
+			!noindex && (
+				<>
+					<link rel="alternate" hreflang="en" href={enURL.href} />
+					<link rel="alternate" hreflang="id" href={idURL.href} />
+					<link rel="alternate" hreflang="x-default" href={enURL.href} />
+				</>
+			)
+		}
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
-		<meta name="description" content={description} />
+		<meta name="description" content={resolvedDescription} />
 		{noindex && <meta name="robots" content="noindex, nofollow" />}
 
 		<meta property="og:type" content={type} />
 		<meta property="og:site_name" content={SITE.name} />
-		<meta property="og:locale" content="en_US" />
+		<meta property="og:locale" content={lang === "id" ? "id_ID" : "en_US"} />
+		<meta property="og:locale:alternate" content={lang === "id" ? "en_US" : "id_ID"} />
 		<meta property="og:title" content={title} />
-		<meta property="og:description" content={description} />
+		<meta property="og:description" content={resolvedDescription} />
 		<meta property="og:url" content={canonicalURL.href} />
 		<meta property="og:image" content={ogImageURL.href} />
 
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={title} />
-		<meta name="twitter:description" content={description} />
+		<meta name="twitter:description" content={resolvedDescription} />
 		<meta name="twitter:image" content={ogImageURL.href} />
 
 		<title>{title}</title>
@@ -96,9 +115,9 @@ const allSchemas = [organizationSchema, websiteSchema, ...extraSchemas];
 		}
 	</head>
 	<body class="bg-white text-black antialiased">
-		<Navbar />
+		<Navbar lang={lang} />
 		<slot />
-		<Footer/>
+		<Footer lang={lang} />
 	</body>
 </html>
 

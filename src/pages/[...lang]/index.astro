@@ -1,0 +1,39 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Hero from "../../components/Hero.astro";
+import Business from "../../components/Business.astro";
+import BusinessAreas from "../../components/BusinessAreas.astro";
+import Profile from "../../components/Profile.astro";
+import Client from "../../components/Client.astro";
+import Contact from "../../components/Contact.astro";
+import { SITE } from "../../data/site";
+import { UI, getLangFromParam, getStaticLangPaths } from "../../i18n/translations";
+import bgHeroImg from "../../assets/bg-hero.jpg";
+
+export function getStaticPaths() {
+  return getStaticLangPaths();
+}
+
+const lang = getLangFromParam(Astro.params.lang);
+const t = UI[lang].hero;
+---
+
+<Layout
+  lang={lang}
+  title={SITE.defaultTitle[lang]}
+  description={SITE.defaultDescription[lang]}
+>
+  <Hero
+    lang={lang}
+    eyebrow={t.eyebrow}
+    title={t.title}
+    image={bgHeroImg}
+    imageAlt={t.imageAlt}
+    ctaLabel={t.ctaLabel}
+  />
+  <Profile lang={lang} />
+  <Business lang={lang} />
+  <BusinessAreas lang={lang} />
+  <Contact lang={lang} />
+  <Client lang={lang} />
+</Layout>

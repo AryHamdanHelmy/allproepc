@@ -1,7 +1,8 @@
 ---
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
-import { SITE } from "../data/site";
+import { SITE, type Lang } from "../data/site";
+import { UI, getLangFromUrl, localizePath } from "../i18n/translations";
 
 interface BreadcrumbItem {
   label: string;
@@ -14,12 +15,20 @@ interface Props {
   description?: string;
   image?: ImageMetadata | string;
   breadcrumbs?: BreadcrumbItem[];
+  lang?: Lang;
 }
 
-const { title, eyebrow, description, image, breadcrumbs } = Astro.props;
+const {
+  title,
+  eyebrow,
+  description,
+  image,
+  breadcrumbs,
+  lang = getLangFromUrl(Astro.url),
+} = Astro.props;
 
 const trail: BreadcrumbItem[] = breadcrumbs ?? [
-  { label: "Home", href: "/" },
+  { label: UI[lang].nav.home, href: localizePath("/", lang) },
   { label: title },
 ];
 

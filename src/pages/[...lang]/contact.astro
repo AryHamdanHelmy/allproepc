@@ -1,0 +1,45 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import Contact from "../../components/Contact.astro";
+import { SITE } from "../../data/site";
+import { UI, getLangFromParam, getStaticLangPaths, localizePath } from "../../i18n/translations";
+import bgHeroImg from "../../assets/bg-hero.jpg";
+
+export function getStaticPaths() {
+  return getStaticLangPaths();
+}
+
+const lang = getLangFromParam(Astro.params.lang);
+const t = UI[lang].pages.contact;
+
+const siteBase = Astro.site ?? new URL(SITE.url);
+const contactPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  name: t.seoTitle,
+  url: new URL(localizePath("/contact", lang), siteBase).href,
+  mainEntity: {
+    "@id": `${siteBase.origin}/#organization`,
+  },
+};
+---
+
+<Layout
+  lang={lang}
+  title={t.seoTitle}
+  description={t.seoDescription}
+  schema={contactPageSchema}
+>
+  {/* Black wrapper so the header's rounded corner blends into the black Contact section below */}
+  <div class="bg-black">
+    <PageHeader
+      lang={lang}
+      eyebrow={t.eyebrow}
+      title={t.title}
+      description={t.description}
+      image={bgHeroImg}
+    />
+  </div>
+  <Contact lang={lang} />
+</Layout>

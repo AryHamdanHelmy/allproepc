@@ -1,11 +1,19 @@
 ---
 import { Image } from "astro:assets";
-import { SERVICES } from "../data/site";
+import { SERVICES, type Lang } from "../data/site";
+import { UI, getLangFromUrl, localizePath } from "../i18n/translations";
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = getLangFromUrl(Astro.url) } = Astro.props;
+const t = UI[lang].businessSection;
 ---
 
 <section class="relative bg-black border-0 pb-32 pt-16">
   <div class="mx-auto max-w-7xl md:max-w-250">
-    <h2 class="flex px-6 text-white font-light text-5xl pb-10">Our Businesses</h2>
+    <h2 class="flex px-6 text-white font-light text-5xl pb-10">{t.title}</h2>
     <div
       id="cards-track"
       class="flex snap-x snap-mandatory scroll-px-6 gap-10 overflow-x-auto px-6 py-4 [&::-webkit-scrollbar]:hidden md:gap-8"
@@ -20,7 +28,7 @@ import { SERVICES } from "../data/site";
             <div class="relative overflow-hidden">
               <Image
                 src={item.image}
-                alt={item.shortTitle}
+                alt={item.shortTitle[lang]}
                 width={600}
                 format="webp"
                 loading="lazy"
@@ -29,20 +37,20 @@ import { SERVICES } from "../data/site";
               />
               <div class="absolute inset-0 bg-linear-to-t from-black/70 to-transparent" />
               <h3 class="absolute bottom-4 left-4 text-2xl font-black uppercase text-white">
-                {item.shortTitle}
+                {item.shortTitle[lang]}
               </h3>
             </div>
 
             <ul class="mt-10">
               <li class="border-t border-white/40">
                 <a
-                  href={`/business#${item.id}`}
+                  href={localizePath(`/business#${item.id}`, lang)}
                   class="flex items-center justify-between py-3 text-sm md:text-base text-white"
                 >
-                  <span>{item.cardLinkLabel}</span>
+                  <span>{item.cardLinkLabel[lang]}</span>
                   <span
                     aria-hidden="true"
-                    class="hover:text-black px-4 py-1 rounded-br-xl hover:bg-white">view more →</span>
+                    class="hover:text-black px-4 py-1 rounded-br-xl hover:bg-white">{t.viewMoreCard}</span>
                 </a>
               </li>
             </ul>
@@ -53,10 +61,10 @@ import { SERVICES } from "../data/site";
 
     <div class="mt-10 flex justify-center px-6">
       <a
-        href="/business"
+        href={localizePath("/business", lang)}
         class="inline-flex items-center gap-3 rounded-full border border-white/60 px-10 py-4 text-white transition-colors hover:bg-white hover:text-black"
       >
-        View More
+        {t.viewMore}
         <span aria-hidden="true">→</span>
       </a>
     </div>

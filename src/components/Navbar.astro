@@ -1,29 +1,52 @@
 ---
+import type { Lang } from "../data/site";
+import { UI, getLangFromUrl, localizePath } from "../i18n/translations";
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = getLangFromUrl(Astro.url) } = Astro.props;
+const t = UI[lang].nav;
+
 const links = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About Us" },
-  { href: "/business", label: "Business" },
-  { href: "/businessareas", label: "Business Areas" },
-  { href: "/projects", label: "Projects" },
-  { href: "/career", label: "Career" },
-  { href: "/news", label: "News" },
-  { href: "/contact", label: "Contact" },
+  { href: localizePath("/", lang), raw: "/", label: t.home },
+  { href: localizePath("/about", lang), raw: "/about", label: t.about },
+  { href: localizePath("/business", lang), raw: "/business", label: t.business },
+  { href: localizePath("/businessareas", lang), raw: "/businessareas", label: t.businessareas },
+  { href: localizePath("/projects", lang), raw: "/projects", label: t.projects },
+  { href: localizePath("/career", lang), raw: "/career", label: t.career },
+  { href: localizePath("/news", lang), raw: "/news", label: t.news },
+  { href: localizePath("/contact", lang), raw: "/contact", label: t.contact },
 ];
 
 const normalizedPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const normalizedLogicalPath =
+  normalizedPath === "/id"
+    ? "/"
+    : normalizedPath.startsWith("/id/")
+      ? normalizedPath.slice(3)
+      : normalizedPath;
 
-const isActive = (href: string) => {
-  if (href === "/") return normalizedPath === "/";
-  if (href === "/business") {
-    return normalizedPath === "/business" || normalizedPath.startsWith("/services");
+const isActive = (rawHref: string) => {
+  if (rawHref === "/") return normalizedLogicalPath === "/";
+  if (rawHref === "/business") {
+    return normalizedLogicalPath === "/business" || normalizedLogicalPath.startsWith("/services");
   }
-  return normalizedPath === href || normalizedPath.startsWith(`${href}/`);
+  return normalizedLogicalPath === rawHref || normalizedLogicalPath.startsWith(`${rawHref}/`);
 };
+
+const enHref = localizePath(Astro.url.pathname, "en");
+const idHref = localizePath(Astro.url.pathname, "id");
+const langOptions = [
+  { code: "EN", label: "English", href: enHref, active: lang === "en" },
+  { code: "ID", label: "Indonesia", href: idHref, active: lang === "id" },
+];
 ---
 
 <header class="sticky top-0 z-50 bg-white">
   <nav aria-label="Primary" class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-    <a href="/" class="flex items-center">
+    <a href={localizePath("/", lang)} class="flex items-center">
       <img
         src="/AllProLogo.png"
         alt="Allpro EPC"
@@ -39,10 +62,10 @@ const isActive = (href: string) => {
           <li>
             <a
               href={link.href}
-              aria-current={isActive(link.href) ? "page" : undefined}
+              aria-current={isActive(link.raw) ? "page" : undefined}
               class:list={[
                 "text-base font-normal transition-colors hover:text-blue-700 hover:border-b-2 py-2 hover:border-blue-700",
-                isActive(link.href) ? "text-blue-600 border-b-2 border-blue-600" : "text-gray-700",
+                isActive(link.raw) ? "text-blue-600 border-b-2 border-blue-600" : "text-gray-700",
               ]}
             >
               {link.label}
@@ -51,14 +74,61 @@ const isActive = (href: string) => {
         ))
       }
     </ul>
-    <div>
-      <button type="button" aria-label="Language: English" class="hidden md:flex border text-sm rounded-full px-1 py-1">EN</button>
+
+    <div class="relative hidden md:block">
+      <button
+        id="lang-btn"
+        type="button"
+        aria-label={t.switchLabel}
+        aria-expanded="false"
+        aria-haspopup="menu"
+        class="flex items-center gap-1 rounded-full border border-slate-300 px-3 py-1 text-sm font-medium text-slate-800 transition-colors hover:border-black hover:bg-black hover:text-white"
+      >
+        <span>{lang.toUpperCase()}</span>
+        <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+        </svg>
+      </button>
+
+      <ul
+        id="lang-menu"
+        role="menu"
+        class="absolute right-0 mt-2 hidden w-36 overflow-hidden rounded-xl border border-slate-200 bg-white py-1 shadow-lg"
+      >
+        {
+          langOptions.map((opt) => (
+            <li role="none">
+              <a
+                role="menuitem"
+                href={opt.href}
+                hreflang={opt.code.toLowerCase()}
+                class:list={[
+                  "flex items-center justify-between px-4 py-2 text-sm transition-colors hover:bg-slate-100",
+                  opt.active ? "font-semibold text-blue-600" : "text-slate-700",
+                ]}
+              >
+                <span>{opt.label}</span>
+                <span class="text-xs font-bold">{opt.code}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
-    <div class="flex items-center gap-4 md:hidden">
+
+    <div class="flex items-center gap-3 md:hidden">
+      <a
+        href={lang === "en" ? idHref : enHref}
+        hreflang={lang === "en" ? "id" : "en"}
+        aria-label={t.switchLabel}
+        class="rounded-full border border-slate-300 px-2.5 py-1 text-xs font-semibold text-slate-800"
+      >
+        {lang.toUpperCase()}
+      </a>
       <button
         id="menu-btn"
         type="button"
-        aria-label="Open menu"
+        aria-label={t.openMenu}
         aria-expanded="false"
       >
         <svg class="h-6 w-6" fill="none" stroke="black" stroke-width="2" viewBox="0 0 24 24">
@@ -76,10 +146,10 @@ const isActive = (href: string) => {
         <li class="text-left">
           <a
             href={link.href}
-            aria-current={isActive(link.href) ? "page" : undefined}
+            aria-current={isActive(link.raw) ? "page" : undefined}
             class:list={[
               "block text-2xl font-light w-full py-3 px-3 text-left hover:text-gray-700",
-              isActive(link.href) ? "text-blue-600 font-normal" : "text-black",
+              isActive(link.raw) ? "text-blue-600 font-normal" : "text-black",
             ]}
           >
             {link.label}
@@ -87,6 +157,24 @@ const isActive = (href: string) => {
         </li>
       ))
     }
+    <li class="mt-2 flex items-center gap-3 border-t border-slate-200 px-3 pt-4">
+      {
+        langOptions.map((opt) => (
+          <a
+            href={opt.href}
+            hreflang={opt.code.toLowerCase()}
+            class:list={[
+              "rounded-full border px-4 py-1.5 text-sm font-medium transition-colors",
+              opt.active
+                ? "border-black bg-black text-white"
+                : "border-slate-300 text-slate-700 hover:border-black",
+            ]}
+          >
+            {opt.code} · {opt.label}
+          </a>
+        ))
+      }
+    </li>
   </ul>
 </header>
 
@@ -97,5 +185,29 @@ const isActive = (href: string) => {
   btn?.addEventListener("click", () => {
     const isOpen = !menu?.classList.toggle("hidden");
     btn.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  const langBtn = document.getElementById("lang-btn");
+  const langMenu = document.getElementById("lang-menu");
+
+  const closeLangMenu = () => {
+    langMenu?.classList.add("hidden");
+    langBtn?.setAttribute("aria-expanded", "false");
+  };
+
+  langBtn?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const isOpen = !langMenu?.classList.toggle("hidden");
+    langBtn.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!langBtn?.contains(e.target as Node) && !langMenu?.contains(e.target as Node)) {
+      closeLangMenu();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeLangMenu();
   });
 </script>

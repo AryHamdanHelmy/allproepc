@@ -1,4 +1,14 @@
 ---
+import type { Lang } from "../data/site";
+import { UI, getLangFromUrl } from "../i18n/translations";
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = getLangFromUrl(Astro.url) } = Astro.props;
+const t = UI[lang].clients;
+
 const clients = [
   { name: "Kensa", logo: "/ClientKensa.png" },
   { name: "Ladang", logo: "/ClientLadang.png" },
@@ -15,7 +25,7 @@ const loop = [...clients, ...clients];
 <section class="bg-white pb-20 pt-16 md:pb-24">
   <div class="mx-auto max-w-7xl md:max-w-250">
     <h2 class="px-6 pb-10 text-5xl font-light text-black">
-      Our Clients
+      {t.title}
     </h2>
 
     <div class="client-marquee overflow-hidden py-3">

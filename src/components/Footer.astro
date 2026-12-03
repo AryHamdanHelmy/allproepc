@@ -1,18 +1,27 @@
 ---
-import { SERVICES, SITE } from "../data/site";
+import { SERVICES, SITE, type Lang } from "../data/site";
+import { UI, getLangFromUrl, localizePath } from "../i18n/translations";
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = getLangFromUrl(Astro.url) } = Astro.props;
+const t = UI[lang].footer;
+const nav = UI[lang].nav;
 
 const company = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About Us" },
-  { href: "/projects", label: "Projects" },
-  { href: "/career", label: "Career" },
-  { href: "/news", label: "News" },
-  { href: "/contact", label: "Contact" },
+  { href: localizePath("/", lang), label: nav.home },
+  { href: localizePath("/about", lang), label: nav.about },
+  { href: localizePath("/projects", lang), label: nav.projects },
+  { href: localizePath("/career", lang), label: nav.career },
+  { href: localizePath("/news", lang), label: nav.news },
+  { href: localizePath("/contact", lang), label: nav.contact },
 ];
 
 const business = SERVICES.map((service) => ({
-  href: `/business#${service.id}`,
-  label: service.title,
+  href: localizePath(`/business#${service.id}`, lang),
+  label: service.title[lang],
 }));
 
 const { contact } = SITE;
@@ -23,7 +32,7 @@ const year = new Date().getFullYear();
   <div class="mx-auto max-w-7xl md:max-w-250 px-6">
     <div class="grid gap-3 md:gap-12 border-t border-white/20 pb-12 pt-14 md:grid-cols-12">
       <div class="col-span-3 md:col-span-5">
-        <a href="/" class="inline-block">
+        <a href={localizePath("/", lang)} class="inline-block">
           <img
             src="/AllProLogo.png"
             alt="Allpro EPC"
@@ -35,13 +44,12 @@ const year = new Date().getFullYear();
           />
         </a>
         <p class="text-gray-400 md:text-md py-6">
-          Pipe manufacturing, construction, commissioning, and installation
-          services for industrial and energy projects.
+          {t.tagline}
         </p>
       </div>
 
-      <nav aria-label="Company" class="col-span-2">
-        <h3 class="text-lg font-semibold uppercase tracking-wider text-white">Company</h3>
+      <nav aria-label={t.companyTitle} class="col-span-2">
+        <h3 class="text-lg font-semibold uppercase tracking-wider text-white">{t.companyTitle}</h3>
         <ul class="mt-5 space-y-2">
           {
             company.map((link) => (
@@ -55,8 +63,8 @@ const year = new Date().getFullYear();
         </ul>
       </nav>
 
-      <nav aria-label="Business" class="md:col-span-2">
-        <h3 class="text-lg font-semibold uppercase tracking-wider text-white">Business</h3>
+      <nav aria-label={t.businessTitle} class="md:col-span-2">
+        <h3 class="text-lg font-semibold uppercase tracking-wider text-white">{t.businessTitle}</h3>
         <ul class="mt-5 space-y-2">
           {
             business.map((link) => (
@@ -71,7 +79,7 @@ const year = new Date().getFullYear();
       </nav>
 
       <div class="md:col-span-3">
-        <h3 class="text-lg font-semibold uppercase tracking-wider text-white">Contact</h3>
+        <h3 class="text-lg font-semibold uppercase tracking-wider text-white">{t.contactTitle}</h3>
         <ul class="mt-5 space-y-10 md:text-md text-gray-400">
           <li>{contact.address}</li>
           <li>
@@ -89,7 +97,7 @@ const year = new Date().getFullYear();
     </div>
 
     <div class="border-t border-white/20 py-6 text-sm text-gray-500">
-      &copy; {year} Allpro EPC. All rights reserved.
+      &copy; {year} Allpro EPC. {t.rights}
     </div>
   </div>
 </footer>

@@ -1,54 +1,30 @@
 ---
 import { Image } from "astro:assets";
 import enginerImg from "../assets/enginer.jpg";
+import type { Lang } from "../data/site";
+import { UI, getLangFromUrl, localizePath } from "../i18n/translations";
 
-const sectors = [
-  {
-    title: "Oil & Gas",
-    image: enginerImg,
-    description:
-      "Integrated EPC and civil construction solutions for oil and gas facilities, from early planning to safe operation.",
-    links: [
-      { label: "Production facilities", href: "/projects#oil-gas" },
-      { label: "Piping & installation", href: "/projects#oil-gas" },
-    ],
-  },
-  {
-    title: "Power",
-    image: enginerImg,
-    description:
-      "Reliable electrical infrastructure, power generation civil works, and geothermal installations for industrial needs.",
-    links: [
-      { label: "Power & geothermal plants", href: "/projects#power" },
-      { label: "Substations & grids", href: "/projects#power" },
-    ],
-  },
-  {
-    title: "Industrial",
-    image: enginerImg,
-    description:
-      "Supporting factories and industrial estates with precision pipe manufacturing, QA/QC commissioning, and on-time construction.",
-    links: [
-      { label: "Plant & manufacturing", href: "/projects#industries" },
-      { label: "Industrial estates", href: "/projects#industries" },
-    ],
-  },
-];
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = getLangFromUrl(Astro.url) } = Astro.props;
+const t = UI[lang].businessAreasSection;
 ---
 
 <div class="bg-black">
   <section class="md:rounded-tl-[40px] md:rounded-br-[40px] bg-white pb-24 pt-14">
     <div class="mx-auto max-w-7xl md:max-w-250">
       <h2 class="pb-10 px-6 text-5xl font-light text-black">
-        Business Areas
+        {t.title}
       </h2>
 
       <div class="flex snap-x snap-mandatory scroll-px-6 gap-10 overflow-x-auto px-6 py-4 [&::-webkit-scrollbar]:hidden md:gap-8">
         {
-          sectors.map((item) => (
+          t.sectors.map((item) => (
             <article class="w-60 shrink-0 snap-start transition-transform duration-300 hover:scale-105 md:w-[calc((100%-4rem)/3)]">
               <Image
-                src={item.image}
+                src={enginerImg}
                 alt={`${item.title} engineering and construction`}
                 width={600}
                 format="webp"
@@ -65,7 +41,7 @@ const sectors = [
                 {item.links.map((link) => (
                   <li class="border-t border-slate-300">
                     <a
-                      href={link.href}
+                      href={localizePath(link.href, lang)}
                       class="flex items-center justify-between py-3 text-sm text-slate-900 hover:text-blue-700"
                     >
                       {link.label}
@@ -79,9 +55,9 @@ const sectors = [
         }
       </div>
       <div class="mt-10 flex justify-center px-6">
-        <a href="/businessareas"
+        <a href={localizePath("/businessareas", lang)}
           class="inline-flex items-center gap-3 rounded-full border border-black/60 px-10 py-4 text-black transition-colors hover:bg-black hover:text-white">
-          View More
+          {t.viewMore}
           <span aria-hidden="true">→</span>
         </a>
       </div>
