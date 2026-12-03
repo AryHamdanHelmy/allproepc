@@ -2,7 +2,7 @@
 import Layout from "../../layouts/Layout.astro";
 import PageHeader from "../../components/PageHeader.astro";
 import { UI, getLangFromParam, getStaticLangPaths } from "../../i18n/translations";
-import bgHeroImg from "../../assets/bg-hero.jpg";
+import businessareasBgImg from "../../assets/businessareasBgImage.jpg";
 
 export function getStaticPaths() {
   return getStaticLangPaths();
@@ -22,7 +22,7 @@ const t = UI[lang].pages.businessAreas;
     eyebrow={t.eyebrow}
     title={t.title}
     description={t.description}
-    image={bgHeroImg}
+    image={businessareasBgImg}
   />
 
   <section class="bg-white py-20 md:py-24">
@@ -30,8 +30,8 @@ const t = UI[lang].pages.businessAreas;
       <ul class="grid gap-6 sm:grid-cols-2">
         {
           t.areas.map((area, index) => (
-            <li class="rounded-tl-2xl rounded-br-2xl border border-slate-200 p-6 transition-colors duration-300 hover:border-green-600">
-              <p class="text-sm font-bold text-green-600">
+            <li class="rounded-tl-2xl rounded-br-2xl border border-slate-200 p-6 transition-colors duration-300 hover:border-blue-600">
+              <p class="text-sm font-bold text-blue-600">
                 {String(index + 1).padStart(2, "0")}
               </p>
               <h2 class="mt-3 text-xl font-black uppercase text-slate-900">

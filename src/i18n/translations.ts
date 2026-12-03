@@ -61,10 +61,10 @@ export const UI = {
     profile: {
       srTitle: "About Allpro EPC",
       imageAlt: "Allpro EPC engineering team on site",
-      lead: "Allpro EPC delivers integrated engineering, procurement, construction, and maintenance solutions, from early planning through safe and efficient operation.",
+      lead: "Allpro EPC delivers pipe manufacturing, civil construction, commissioning, and installation services for industrial and energy projects, with a focus on safety and quality.",
       bodyStart: "Our company is committed to providing top-notch",
-      highlight1: "Engineering, Procurement, and Construction (EPC) services",
-      bodyMid: ", along with maintenance and project management support, to our clients in the",
+      highlight1: "pipe manufacturing, construction, commissioning, and installation services",
+      bodyMid: ", including QA/QC support, to our clients in the",
       highlight2: "oil and gas, power, and industrial sectors",
       bodyEnd: ".",
       ctaLabel: "Learn More",
@@ -81,28 +81,28 @@ export const UI = {
         {
           title: "Oil & Gas",
           description:
-            "Integrated EPC and civil construction solutions for oil and gas facilities, from early planning to safe operation.",
+            "Civil construction for oil and gas facilities, supported by commissioning, QA/QC, and pipe and fittings manufacturing.",
           links: [
-            { label: "Production facilities", href: "/projects#oil-gas" },
-            { label: "Piping & installation", href: "/projects#oil-gas" },
+            { label: "Civil construction", href: "/projects#oil-gas" },
+            { label: "Pipe & fittings", href: "/projects#oil-gas" },
           ],
         },
         {
           title: "Power",
           description:
-            "Reliable electrical infrastructure, power generation civil works, and geothermal installations for industrial needs.",
+            "Electrical civil construction and geothermal installation for energy and industrial needs.",
           links: [
-            { label: "Power & geothermal plants", href: "/projects#power" },
-            { label: "Substations & grids", href: "/projects#power" },
+            { label: "Geothermal installation", href: "/projects#power" },
+            { label: "Electrical civil works", href: "/projects#power" },
           ],
         },
         {
           title: "Industrial",
           description:
-            "Supporting factories and industrial estates with precision pipe manufacturing, QA/QC commissioning, and on-time construction.",
+            "Pipe manufacturing, commissioning with QA/QC, and civil construction for factories and industrial estates.",
           links: [
             { label: "Plant & manufacturing", href: "/projects#industries" },
-            { label: "Industrial estates", href: "/projects#industries" },
+            { label: "Commissioning & QA/QC", href: "/projects#industries" },
           ],
         },
       ],
@@ -372,10 +372,10 @@ export const UI = {
     profile: {
       srTitle: "Tentang Allpro EPC",
       imageAlt: "Tim teknik Allpro EPC di lapangan",
-      lead: "Allpro EPC menghadirkan solusi terintegrasi untuk rekayasa, pengadaan, konstruksi, dan pemeliharaan, mulai dari perencanaan awal hingga pengoperasian yang aman dan efisien.",
+      lead: "Allpro EPC menghadirkan layanan manufaktur pipa, konstruksi sipil, commissioning, dan instalasi untuk proyek industri dan energi, dengan fokus pada keselamatan dan kualitas.",
       bodyStart: "Perusahaan kami berkomitmen menyediakan",
-      highlight1: "layanan Engineering, Procurement, and Construction (EPC)",
-      bodyMid: " terbaik, beserta dukungan pemeliharaan dan manajemen proyek bagi klien di sektor",
+      highlight1: "layanan manufaktur pipa, konstruksi, commissioning, dan instalasi",
+      bodyMid: " terbaik, termasuk dukungan QA/QC, bagi klien di sektor",
       highlight2: "minyak & gas, ketenagalistrikan, dan industri",
       bodyEnd: ".",
       ctaLabel: "Selengkapnya",
@@ -392,28 +392,28 @@ export const UI = {
         {
           title: "Minyak & Gas",
           description:
-            "Solusi EPC dan konstruksi sipil terintegrasi untuk fasilitas minyak dan gas, dari perencanaan hingga operasi yang aman.",
+            "Konstruksi sipil untuk fasilitas minyak dan gas, didukung commissioning, QA/QC, serta manufaktur pipa dan sambungan pipa.",
           links: [
-            { label: "Fasilitas produksi", href: "/projects#oil-gas" },
-            { label: "Perpipaan & instalasi", href: "/projects#oil-gas" },
+            { label: "Konstruksi sipil", href: "/projects#oil-gas" },
+            { label: "Pipa & sambungan", href: "/projects#oil-gas" },
           ],
         },
         {
           title: "Kelistrikan",
           description:
-            "Infrastruktur kelistrikan yang andal, konstruksi sipil pembangkit, dan instalasi panas bumi untuk kebutuhan industri.",
+            "Konstruksi sipil kelistrikan dan instalasi panas bumi untuk kebutuhan energi dan industri.",
           links: [
-            { label: "Pembangkit & panas bumi", href: "/projects#power" },
-            { label: "Gardu induk & jaringan", href: "/projects#power" },
+            { label: "Instalasi panas bumi", href: "/projects#power" },
+            { label: "Sipil kelistrikan", href: "/projects#power" },
           ],
         },
         {
           title: "Industri",
           description:
-            "Mendukung pabrik dan kawasan industri melalui manufaktur pipa presisi, commissioning QA/QC, dan konstruksi tepat waktu.",
+            "Manufaktur pipa, commissioning dengan QA/QC, dan konstruksi sipil untuk pabrik dan kawasan industri.",
           links: [
             { label: "Pabrik & manufaktur", href: "/projects#industries" },
-            { label: "Kawasan industri", href: "/projects#industries" },
+            { label: "Commissioning & QA/QC", href: "/projects#industries" },
           ],
         },
       ],

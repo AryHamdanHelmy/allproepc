@@ -89,7 +89,7 @@ const serviceSchema = {
           {
             service.items[lang].map((item) => (
               <li class="flex gap-3">
-                <span class="mt-2.5 size-2 shrink-0 rounded-full bg-green-600" aria-hidden="true" />
+                <span class="mt-2.5 size-2 shrink-0 rounded-full bg-blue-600" aria-hidden="true" />
                 {item}
               </li>
             ))
@@ -155,7 +155,7 @@ const serviceSchema = {
               </div>
               <a
                 href={localizePath(`/services/${item.id}`, lang)}
-                class="mt-6 inline-flex w-fit items-center gap-2 text-sm font-semibold text-green-700 transition-colors hover:text-black"
+                class="mt-6 inline-flex w-fit items-center gap-2 text-sm font-semibold text-blue-700 transition-colors hover:text-black"
               >
                 {t.learnMore}
                 <span aria-hidden="true">→</span>

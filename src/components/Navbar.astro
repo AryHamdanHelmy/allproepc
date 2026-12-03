@@ -138,9 +138,35 @@ const langOptions = [
     </div>
   </nav>
 
-  <ul
+  <div
+    id="menu-backdrop"
+    aria-hidden="true"
+    class="pointer-events-none fixed inset-0 z-40 bg-black/50 opacity-0 transition-opacity duration-300 motion-reduce:transition-none md:hidden"
+  >
+  </div>
+
+  <div
     id="mobile-menu"
-    class="absolute inset-x-0 top-full hidden border-t border-black/20 bg-white px-6 py-4 text-left shadow-lg md:hidden">
+    role="dialog"
+    aria-modal="true"
+    aria-label={lang === "id" ? "Menu navigasi" : "Navigation menu"}
+    inert
+    class="fixed inset-y-0 right-0 z-50 flex w-4/5 max-w-sm translate-x-full flex-col overflow-y-auto bg-white shadow-xl transition-transform duration-300 ease-out motion-reduce:transition-none md:hidden"
+  >
+    <div class="flex justify-end px-6 py-4">
+      <button
+        id="menu-close"
+        type="button"
+        aria-label={lang === "id" ? "Tutup menu" : "Close menu"}
+        class="p-1"
+      >
+        <svg class="h-6 w-6" fill="none" stroke="black" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <ul class="px-6 pb-8 text-left">
     {
       links.map((link) => (
         <li class="text-left">
@@ -175,16 +201,60 @@ const langOptions = [
         ))
       }
     </li>
-  </ul>
+    </ul>
+  </div>
 </header>
 
 <script>
   const btn = document.getElementById("menu-btn");
   const menu = document.getElementById("mobile-menu");
+  const backdrop = document.getElementById("menu-backdrop");
+  const closeBtn = document.getElementById("menu-close");
 
-  btn?.addEventListener("click", () => {
-    const isOpen = !menu?.classList.toggle("hidden");
-    btn.setAttribute("aria-expanded", String(isOpen));
+  const isMenuOpen = () => !!menu && !menu.inert;
+
+  const setMenuOpen = (open: boolean) => {
+    if (!menu || !backdrop) return;
+    const wasOpen = isMenuOpen();
+    menu.classList.toggle("translate-x-full", !open);
+    menu.inert = !open;
+    backdrop.classList.toggle("opacity-0", !open);
+    backdrop.classList.toggle("pointer-events-none", !open);
+    document.documentElement.classList.toggle("overflow-hidden", open);
+    btn?.setAttribute("aria-expanded", String(open));
+    if (open) closeBtn?.focus();
+    else if (wasOpen) btn?.focus();
+  };
+
+  btn?.addEventListener("click", () => setMenuOpen(true));
+  closeBtn?.addEventListener("click", () => setMenuOpen(false));
+  backdrop?.addEventListener("click", () => setMenuOpen(false));
+  menu?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenuOpen(false)));
+
+  // Close when the user swipes horizontally anywhere on the screen.
+  let touchStartX = 0;
+  let touchStartY = 0;
+  document.addEventListener(
+    "touchstart",
+    (e) => {
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    },
+    { passive: true },
+  );
+  document.addEventListener(
+    "touchend",
+    (e) => {
+      if (!isMenuOpen()) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) setMenuOpen(false);
+    },
+    { passive: true },
+  );
+
+  window.matchMedia("(min-width: 768px)").addEventListener("change", (e) => {
+    if (e.matches) setMenuOpen(false);
   });
 
   const langBtn = document.getElementById("lang-btn");
@@ -208,6 +278,9 @@ const langOptions = [
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeLangMenu();
+    if (e.key === "Escape") {
+      closeLangMenu();
+      setMenuOpen(false);
+    }
   });
 </script>

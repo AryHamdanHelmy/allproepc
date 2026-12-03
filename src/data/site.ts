@@ -1,6 +1,8 @@
 import type { ImageMetadata } from "astro";
-import pipingImg from "../assets/piping.jpeg";
-import enginerImg from "../assets/enginer.jpg";
+import pipingImg from "../assets/pipeworks.jpg";
+import constructionImg from "../assets/construction.jpg";
+import commissioningImg from "../assets/commissioning.jpg";
+import geothermalImg from "../assets/geothermal.jpg";
 
 export type Lang = "en" | "id";
 
@@ -128,7 +130,7 @@ export const SERVICES: ServiceItem[] = [
       en: "Civil construction",
       id: "Konstruksi sipil",
     },
-    image: enginerImg,
+    image: constructionImg,
     summary: {
       en: "Civil construction works for oil and gas, electrical, waste treatment, and telecommunication infrastructure.",
       id: "Pekerjaan konstruksi sipil untuk fasilitas minyak & gas, kelistrikan, pengolahan limbah, dan infrastruktur telekomunikasi.",
@@ -186,7 +188,7 @@ export const SERVICES: ServiceItem[] = [
       en: "QA & QC",
       id: "QA & QC",
     },
-    image: enginerImg,
+    image: commissioningImg,
     summary: {
       en: "Commissioning of industrial processes, supported by quality assurance and quality control.",
       id: "Commissioning proses industri yang didukung oleh penjaminan mutu (QA) dan pengendalian mutu (QC).",
@@ -244,7 +246,7 @@ export const SERVICES: ServiceItem[] = [
       en: "Heating & geothermal",
       id: "Pemanas & panas bumi",
     },
-    image: enginerImg,
+    image: geothermalImg,
     summary: {
       en: "Installation of heating systems and geothermal facilities.",
       id: "Instalasi sistem pemanas industri dan fasilitas energi panas bumi (geothermal).",

@@ -8,7 +8,7 @@ import Client from "../../components/Client.astro";
 import Contact from "../../components/Contact.astro";
 import { SITE } from "../../data/site";
 import { UI, getLangFromParam, getStaticLangPaths } from "../../i18n/translations";
-import bgHeroImg from "../../assets/bg-hero.jpg";
+import bgHeroImg from "../../assets/bgHeroImage.jpg";
 
 export function getStaticPaths() {
   return getStaticLangPaths();
@@ -24,7 +24,6 @@ const t = UI[lang].hero;
   description={SITE.defaultDescription[lang]}
 >
   <Hero
-    lang={lang}
     eyebrow={t.eyebrow}
     title={t.title}
     image={bgHeroImg}

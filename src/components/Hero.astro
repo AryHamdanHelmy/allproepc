@@ -1,8 +1,6 @@
 ---
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
-import type { Lang } from "../data/site";
-import { getLangFromUrl, localizePath } from "../i18n/translations";
 
 interface Props {
   eyebrow: string;
@@ -10,7 +8,6 @@ interface Props {
   image: ImageMetadata | string;
   imageAlt?: string;
   ctaLabel: string;
-  lang?: Lang;
 }
 
 const {
@@ -19,7 +16,6 @@ const {
   image,
   imageAlt = "Allpro EPC industrial engineering and construction site",
   ctaLabel,
-  lang = getLangFromUrl(Astro.url),
 } = Astro.props;
 ---
 
@@ -48,7 +44,7 @@ const {
       />
     )
   }
-  <div class="absolute inset-0 bg-linear-to-t from-black via-black/70 to-transparent"></div>
+  <div class="absolute inset-0 bg-linear-to-t from-gray-800 via-gray-800/80 to-transparent"></div>
 
   <div class="relative mx-auto w-full max-w-7xl md:max-w-250 max-h-screen py-65 md:pt-1 px-6">
     <p class="text-2xl font-bold uppercase tracking-wide text-white">{eyebrow}</p>
@@ -57,7 +53,7 @@ const {
       {title}
     </h1>
     <a
-      href={localizePath("/contact", lang)}
+      href="/contact"
       class="mt-20 md:mt-5 inline-block bg-transparent border border-white px-5 py-3 text-md font-semibold rounded-br-3xl text-white transition-colors hover:bg-white hover:text-black hover:border-black"
     >
       {ctaLabel}

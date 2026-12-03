@@ -11,7 +11,7 @@ const { lang = getLangFromUrl(Astro.url) } = Astro.props;
 const t = UI[lang].businessSection;
 ---
 
-<section class="relative bg-black border-0 pb-32 pt-16">
+<section class="relative bg-gray-800 border-0 pb-32 pt-16">
   <div class="mx-auto max-w-7xl md:max-w-250">
     <h2 class="flex px-6 text-white font-light text-5xl pb-10">{t.title}</h2>
     <div
@@ -35,7 +35,7 @@ const t = UI[lang].businessSection;
                 decoding="async"
                 class="h-full md:h-100 w-full object-cover aspect-3/4 rounded-tl-3xl rounded-br-3xl"
               />
-              <div class="absolute inset-0 bg-linear-to-t from-black/70 to-transparent" />
+              <div class="absolute inset-0 bg-linear-to-t rounded-tl-3xl rounded-br-3xl from-black/50 to-transparent" />
               <h3 class="absolute bottom-4 left-4 text-2xl font-black uppercase text-white">
                 {item.shortTitle[lang]}
               </h3>
