@@ -4,7 +4,6 @@ import Hero from "../../components/Hero.astro";
 import Business from "../../components/Business.astro";
 import BusinessAreas from "../../components/BusinessAreas.astro";
 import Profile from "../../components/Profile.astro";
-import Client from "../../components/Client.astro";
 import Contact from "../../components/Contact.astro";
 import { SITE } from "../../data/site";
 import { UI, getLangFromParam, getStaticLangPaths } from "../../i18n/translations";
@@ -34,5 +33,4 @@ const t = UI[lang].hero;
   <Business lang={lang} />
   <BusinessAreas lang={lang} />
   <Contact lang={lang} />
-  <Client lang={lang} />
 </Layout>

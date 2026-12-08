@@ -26,20 +26,22 @@ const sectorImages= [oilGasImg, powerImg, industrialImg, geothermalImg];
       <div class="flex snap-x snap-mandatory scroll-px-6 gap-10 overflow-x-auto px-6 py-4 [&::-webkit-scrollbar]:hidden md:gap-8">
         {
           t.sectors.map((item,index) => (
-            <article class="w-60 shrink-0 snap-start transition-transform duration-300 hover:scale-105 md:w-[calc((100%-4rem)/3)]">
-              <Image
-                src={sectorImages[index] ?? oilGasImg}
-                alt={item.title}
-                width={600}
-                format="webp"
-                loading="lazy"
-                decoding="async"
-                class="aspect-3/4 w-full h-70 rounded-br-3xl rounded-tl-3xl object-cover"
-              />
+            <article class="flex w-60 shrink-0 snap-start flex-col md:w-[calc((100%-4rem)/3)]">
+              <div class="group overflow-hidden rounded-tl-3xl rounded-br-3xl">
+                <Image
+                  src={sectorImages[index] ?? oilGasImg}
+                  alt={item.title}
+                  width={600}
+                  format="webp"
+                  loading="lazy"
+                  decoding="async"
+                  class="aspect-3/4 w-full h-70 object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+              </div>
               <h3 class="mt-6 text-2xl font-black uppercase text-slate-900">
                 {item.title}
               </h3>
-              <p class="mt-2 text-slate-600">{item.description}</p>
+              <p class="mt-2 grow text-slate-600">{item.description}</p>
 
               <ul class="mt-6">
                 {item.links.map((link) => (

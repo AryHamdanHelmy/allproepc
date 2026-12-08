@@ -1,42 +1,71 @@
 ---
 import { SITE, type Lang } from "../data/site";
 import { UI, getLangFromUrl } from "../i18n/translations";
+import Client from "./Client.astro";
 
 interface Props {
   lang?: Lang;
+  showMap?: boolean;
+  light?: boolean;
 }
 
-const { lang = getLangFromUrl(Astro.url) } = Astro.props;
+const { lang = getLangFromUrl(Astro.url), showMap = false, light = false } = Astro.props;
 const t = UI[lang].contactSection;
 
-// TODO: configure formAction with your live form endpoint (e.g. Formspree).
+// Paste your form endpoint here (Formspree, Web3Forms, etc.).
+// While empty, the form opens the visitor's email app instead.
+const FORM_ENDPOINT = "";
+
 const contact = {
   ...SITE.contact,
-  formAction: "#",
+  formAction: FORM_ENDPOINT || `mailto:${SITE.contact.email}`,
 };
 
-const fieldClass =
-  "mt-2 w-full rounded-tl-xl rounded-br-xl border border-white/30 bg-white/5 px-4 py-3 text-white placeholder:text-gray-500 transition-colors focus:border-green-600 focus:outline-none";
+// Google Maps embed (no API key needed). For an exact pin, replace with the
+// "Share > Embed a map" URL from Google Maps.
+const mapQuery = `${contact.streetAddress}, ${contact.locality}, ${contact.region} ${contact.postalCode}, Indonesia`;
+const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&hl=${lang}&z=16&output=embed`;
+
+// Dark (default) or light theme. Light is used on the /contact page.
+const theme = light
+  ? {
+      section: "bg-white text-slate-900",
+      muted: "text-slate-600",
+      link: "hover:text-blue-700",
+      label: "text-slate-700",
+      field: "border-slate-300 bg-white text-slate-900 placeholder:text-slate-400",
+      button: "border-slate-700 text-slate-800 hover:bg-black hover:text-white",
+    }
+  : {
+      section: "bg-gray-800 text-white",
+      muted: "text-gray-400",
+      link: "hover:text-white",
+      label: "text-gray-300",
+      field: "border-white/30 bg-white/5 text-white placeholder:text-gray-500",
+      button: "border-white text-white hover:bg-white hover:text-black",
+    };
+
+const fieldClass = `mt-2 w-full rounded-tl-xl rounded-br-xl border px-4 py-3 transition-colors focus:border-green-600 focus:outline-none ${theme.field}`;
 ---
 
-<section id="contact" class=" bg-gray-800 pb-24 pt-20 text-white">
+<section id="contact" class:list={["pb-24 pt-20", theme.section]}>
   <div class="mx-auto grid max-w-7xl gap-12 px-6 md:max-w-250 md:grid-cols-12 md:gap-16">
     <div class="md:col-span-5">
       <h2 class="font-light text-5xl">{t.title}</h2>
-      <p class="mt-6 max-w-md text-gray-400">
+      <p class:list={["mt-6 max-w-md", theme.muted]}>
         {t.subtitle}
       </p>
 
       <ul class="mt-10 space-y-6">
         <li>
           <p class="text-sm font-semibold uppercase tracking-wider">{t.addressLabel}</p>
-          <p class="mt-2 text-gray-400">{contact.address}</p>
+          <p class:list={["mt-2", theme.muted]}>{contact.address}</p>
         </li>
         <li>
           <p class="text-sm font-semibold uppercase tracking-wider">{t.phoneLabel}</p>
           <a
             href={`tel:${contact.phone.replace(/\s/g, "")}`}
-            class="mt-2 inline-block text-gray-400 transition-colors hover:text-white"
+            class:list={["mt-2 inline-block transition-colors", theme.muted, theme.link]}
           >
             {contact.phone}
           </a>
@@ -45,48 +74,72 @@ const fieldClass =
           <p class="text-sm font-semibold uppercase tracking-wider">{t.emailLabel}</p>
           <a
             href={`mailto:${contact.email}`}
-            class="mt-2 inline-block text-gray-400 transition-colors hover:text-white"
+            class:list={["mt-2 inline-block transition-colors", theme.muted, theme.link]}
           >
             {contact.email}
           </a>
         </li>
         <li>
           <p class="text-sm font-semibold uppercase tracking-wider">{t.hoursLabel}</p>
-          <p class="mt-2 text-gray-400">{contact.hours[lang]}</p>
+          <p class:list={["mt-2", theme.muted]}>{contact.hours[lang]}</p>
         </li>
       </ul>
     </div>
 
-    <form action={contact.formAction} method="POST" class="md:col-span-7">
+    <form
+      action={contact.formAction}
+      method="POST"
+      enctype={FORM_ENDPOINT ? undefined : "text/plain"}
+      class="md:col-span-7"
+    >
       <div class="grid gap-6 sm:grid-cols-2">
         <div>
-          <label for="name" class="text-sm text-gray-300">{t.form.name}</label>
+          <label for="name" class:list={["text-sm", theme.label]}>{t.form.name}</label>
           <input id="name" name="name" type="text" required placeholder={t.form.namePlaceholder} class={fieldClass} />
         </div>
         <div>
-          <label for="email" class="text-sm text-gray-300">{t.form.email}</label>
+          <label for="email" class:list={["text-sm", theme.label]}>{t.form.email}</label>
           <input id="email" name="email" type="email" required placeholder={t.form.emailPlaceholder} class={fieldClass} />
         </div>
         <div>
-          <label for="phone" class="text-sm text-gray-300">{t.form.phone}</label>
+          <label for="phone" class:list={["text-sm", theme.label]}>{t.form.phone}</label>
           <input id="phone" name="phone" type="tel" placeholder={t.form.phonePlaceholder} class={fieldClass} />
         </div>
         <div>
-          <label for="subject" class="text-sm text-gray-300">{t.form.subject}</label>
+          <label for="subject" class:list={["text-sm", theme.label]}>{t.form.subject}</label>
           <input id="subject" name="subject" type="text" placeholder={t.form.subjectPlaceholder} class={fieldClass} />
         </div>
         <div class="sm:col-span-2">
-          <label for="message" class="text-sm text-gray-300">{t.form.message}</label>
+          <label for="message" class:list={["text-sm", theme.label]}>{t.form.message}</label>
           <textarea id="message" name="message" rows="6" required placeholder={t.form.messagePlaceholder} class={fieldClass}></textarea>
         </div>
       </div>
 
       <button
         type="submit"
-        class="mt-8 rounded-br-3xl border border-white px-10 py-4 font-medium text-white transition-colors hover:bg-white hover:text-black"
+        class:list={["mt-8 rounded-br-3xl border px-10 py-4 font-medium transition-colors", theme.button]}
       >
         {t.form.submit}
       </button>
     </form>
+  </div>
+
+  {
+    showMap && (
+      <div class="mx-auto mt-16 max-w-7xl px-6 md:max-w-250">
+        <iframe
+          src={mapSrc}
+          title={`${SITE.name} - ${t.addressLabel}`}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+          class="h-80 w-full rounded-tl-3xl rounded-br-3xl border-0 md:h-100"
+        />
+      </div>
+    )
+  }
+
+  <div class="mt-15 w-full h-60 bg-white">
+    <Client lang={lang} />
   </div>
 </section>

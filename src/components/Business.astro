@@ -20,12 +20,8 @@ const t = UI[lang].businessSection;
     >
       {
         SERVICES.map((item) => (
-          <div
-            class:list={[
-              "w-60 shrink-0 snap-start md:w-auto hover:scale-105 transition-transform duration-300",
-            ]}
-          >
-            <div class="relative overflow-hidden">
+          <div class="w-60 shrink-0 snap-start md:w-auto">
+            <div class="group relative overflow-hidden rounded-tl-3xl rounded-br-3xl">
               <Image
                 src={item.image}
                 alt={item.shortTitle[lang]}
@@ -33,9 +29,9 @@ const t = UI[lang].businessSection;
                 format="webp"
                 loading="lazy"
                 decoding="async"
-                class="h-full md:h-100 w-full object-cover aspect-3/4 rounded-tl-3xl rounded-br-3xl"
+                class="h-full md:h-100 w-full object-cover aspect-3/4 transition-transform duration-300 group-hover:scale-105"
               />
-              <div class="absolute inset-0 bg-linear-to-t rounded-tl-3xl rounded-br-3xl from-black/50 to-transparent" />
+              <div class="absolute inset-0 bg-linear-to-t from-black/50 to-transparent" />
               <h3 class="absolute bottom-4 left-4 text-2xl font-black uppercase text-white">
                 {item.shortTitle[lang]}
               </h3>

@@ -27,7 +27,7 @@ export interface ServiceItem {
 
 export const SITE = {
   name: "Allpro EPC",
-  url: "https://allproepc.com",
+  url: "https://allproepc.co.id",
   defaultTitle: {
     en: "Allpro EPC | Pipe Manufacturing, Construction & Commissioning",
     id: "Allpro EPC | Manufaktur Pipa, Konstruksi & Commissioning Indonesia",

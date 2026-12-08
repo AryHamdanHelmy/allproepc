@@ -2,7 +2,7 @@
 import Layout from "../../layouts/Layout.astro";
 import PageHeader from "../../components/PageHeader.astro";
 import { UI, getLangFromParam, getStaticLangPaths } from "../../i18n/translations";
-import bgHeroImg from "../../assets/bg-hero.jpg";
+import bgHeroImg from "../../assets/career.jpg";
 
 export function getStaticPaths() {
   return getStaticLangPaths();
@@ -12,7 +12,7 @@ const lang = getLangFromParam(Astro.params.lang);
 const t = UI[lang].pages.career;
 
 // TODO: replace the placeholders with the real data, then remove noindex.
-const applyEmail = "career@yourdomain.com";
+const applyEmail = "info@allproepc.co.id";
 
 const mailto = (title: string) =>
   `mailto:${applyEmail}?subject=${encodeURIComponent(`Application: ${title}`)}`;

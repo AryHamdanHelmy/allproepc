@@ -31,8 +31,8 @@ const contactPageSchema = {
   description={t.seoDescription}
   schema={contactPageSchema}
 >
-  {/* Black wrapper so the header's rounded corner blends into the black Contact section below */}
-  <div class="bg-black">
+  {/* White wrapper behind the header's rounded corner */}
+  <div class="bg-white">
     <PageHeader
       lang={lang}
       eyebrow={t.eyebrow}
@@ -41,5 +41,5 @@ const contactPageSchema = {
       image={bgHeroImg}
     />
   </div>
-  <Contact lang={lang} />
+  <Contact lang={lang} showMap light />
 </Layout>

@@ -290,24 +290,12 @@ export const UI = {
         eyebrow: "Join Us",
         title: "Career",
         description: "Build your career with a team that delivers engineering solutions.",
-        openPositions: "Open Positions",
+        openPositions: "No Positions Available",
         apply: "Apply",
         noOpenings:
           "There are no open positions right now. You are welcome to send your CV and we will keep it on file.",
         sendCvPrompt: "Do not see a role that fits? Send your CV to",
         vacancies: [
-          {
-            title: "Position Title 1",
-            type: "Full-time",
-            location: "Location",
-            summary: "Short description of the role and the main requirements.",
-          },
-          {
-            title: "Position Title 2",
-            type: "Full-time",
-            location: "Location",
-            summary: "Short description of the role and the main requirements.",
-          },
         ],
       },
       news: {

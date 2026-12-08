@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 // TODO: replace with your production domain (or set SITE_URL in your build environment).
-const site = process.env.SITE_URL || 'https://allproepc.com';
+const site = process.env.SITE_URL || 'https://allproepc.co.id';
 
 // Placeholder pages currently marked noindex are excluded from the sitemap until populated.
 const noindexPaths = new Set([
