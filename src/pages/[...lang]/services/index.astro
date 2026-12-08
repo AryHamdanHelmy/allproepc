@@ -4,7 +4,7 @@ import Layout from "../../../layouts/Layout.astro";
 import PageHeader from "../../../components/PageHeader.astro";
 import { SERVICES, SITE } from "../../../data/site";
 import { UI, getLangFromParam, getStaticLangPaths, localizePath } from "../../../i18n/translations";
-import bgHeroImg from "../../../assets/bg-hero.jpg";
+import businesBgImg from "../../../assets/businessBgImage.jpg";
 
 export function getStaticPaths() {
   return getStaticLangPaths();
@@ -46,7 +46,7 @@ const servicesListSchema = {
     eyebrow={t.eyebrow}
     title={t.title}
     description={t.description}
-    image={bgHeroImg}
+    image={businesBgImg}
     breadcrumbs={[
       { label: nav.home, href: localizePath("/", lang) },
       { label: nav.business, href: localizePath("/business", lang) },

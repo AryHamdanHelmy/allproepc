@@ -53,7 +53,7 @@ export const UI = {
       switchLabel: "Switch language",
     },
     hero: {
-      eyebrow: "Welcome to Allpro EPC",
+      eyebrow: "Welcome to Allpro EPC International",
       title: "Innovative Engineering Solutions",
       imageAlt: "Allpro EPC industrial engineering and construction site",
       ctaLabel: "Get Started",
@@ -225,8 +225,8 @@ export const UI = {
         imageAlt: "Allpro EPC team",
         whoWeAre: "Who We Are",
         paragraphs: [
-          "Company overview paragraph 1. Write who Allpro EPC is, when it was established, and what it does.",
-          "Company overview paragraph 2. Write about the experience, the industries served, and what makes the company different.",
+          "PT Allpro EPC Internasional is an Indonesian company established under the nation's risk-based business licensing system and headquartered in Cikupa, Tangerang, Banten. We provide engineering, procurement, and construction (EPC) related services across the energy and industrial sectors, covering oil and gas civil construction, geothermal and heating installations, electrical and telecommunication civil works, and wastewater and waste-handling infrastructure. Alongside our construction capabilities, we offer industrial process commissioning, quality assurance (QA) and quality control (QC) services, as well as site preparation and excavation.",
+          "Our scope extends to the manufacture of seamless steel pipes and pipe fittings, natural gas distribution, and specialized freight transportation, allowing us to support projects from the first stage of planning through delivery. Guided by a commitment to safety, security, health, and environmental stewardship, we aim to deliver reliable, high-quality work for our partners and clients.",
         ],
         stats: [
           { value: "00+", label: "Years of Experience" },
