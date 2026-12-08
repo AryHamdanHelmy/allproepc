@@ -45,7 +45,7 @@ const breadcrumbSchema = {
 };
 ---
 
-<section class="relative md:h-120 overflow-hidden rounded-br-[40px] bg-black">
+<section class="relative md:h-120 min-h-110 overflow-hidden rounded-br-[40px] bg-black">
   {
     image && (
       <>
@@ -76,7 +76,7 @@ const breadcrumbSchema = {
     )
   }
 
-  <div class="relative mx-auto max-w-7xl md:max-w-250 px-6 pb-16 pt-24 md:pb-24 md:pt-36">
+  <div class="relative mx-auto max-w-7xl md:max-w-250 px-6 pb-16 pt-20 md:pb-24 md:pt-36">
     <nav aria-label="Breadcrumb" class="text-sm text-gray-400">
       {
         trail.map((item, index) => (
