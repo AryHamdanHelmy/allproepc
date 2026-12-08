@@ -225,8 +225,8 @@ export const UI = {
         imageAlt: "Allpro EPC team",
         whoWeAre: "Who We Are",
         paragraphs: [
-          "PT Allpro EPC Internasional is an Indonesian company established under the nation's risk-based business licensing system and headquartered in Cikupa, Tangerang, Banten. We provide engineering, procurement, and construction (EPC) related services across the energy and industrial sectors, covering oil and gas civil construction, geothermal and heating installations, electrical and telecommunication civil works, and wastewater and waste-handling infrastructure. Alongside our construction capabilities, we offer industrial process commissioning, quality assurance (QA) and quality control (QC) services, as well as site preparation and excavation.",
-          "Our scope extends to the manufacture of seamless steel pipes and pipe fittings, natural gas distribution, and specialized freight transportation, allowing us to support projects from the first stage of planning through delivery. Guided by a commitment to safety, security, health, and environmental stewardship, we aim to deliver reliable, high-quality work for our partners and clients.",
+          "PT Allpro EPC Internasional is an Indonesian company headquartered in Cikupa, Tangerang, Banten. We provide civil construction, installation, and commissioning services for the energy and industrial sectors, covering oil and gas civil construction, geothermal and heating installations, electrical and telecommunication civil works, and waste treatment infrastructure. Alongside our construction work, we offer industrial process commissioning, quality assurance (QA) and quality control (QC) services, as well as dredging.",
+          "Our scope also includes the manufacture of steel and iron pipes and pipe fittings. Guided by a commitment to safety, security, health, and environmental stewardship, we aim to deliver reliable, high-quality work for our partners and clients.",
         ],
         stats: [
           { value: "00+", label: "Years of Experience" },
@@ -536,8 +536,8 @@ export const UI = {
         imageAlt: "Tim Allpro EPC",
         whoWeAre: "Siapa Kami",
         paragraphs: [
-          "Paragraf profil perusahaan 1. Tuliskan siapa Allpro EPC, kapan berdiri, dan fokus bisnisnya.",
-          "Paragraf profil perusahaan 2. Tuliskan pengalaman, sektor industri yang dilayani, dan keunggulan perusahaan.",
+          "PT Allpro EPC Internasional adalah perusahaan Indonesia yang berkantor pusat di Cikupa, Tangerang, Banten. Kami menyediakan layanan konstruksi sipil, instalasi, dan commissioning untuk sektor energi dan industri, mencakup konstruksi sipil minyak dan gas, instalasi panas bumi dan pemanas, pekerjaan sipil kelistrikan dan telekomunikasi, serta infrastruktur pengolahan limbah. Selain pekerjaan konstruksi, kami menawarkan commissioning proses industri, layanan penjaminan mutu (QA) dan pengendalian mutu (QC), serta pengerukan (dredging).",
+          "Lingkup kami juga mencakup manufaktur pipa baja dan besi serta sambungan pipa. Dengan komitmen pada keselamatan, keamanan, kesehatan, dan kelestarian lingkungan, kami berupaya menghadirkan pekerjaan yang andal dan berkualitas tinggi bagi mitra dan klien kami.",
         ],
         stats: [
           { value: "00+", label: "Tahun Pengalaman" },
