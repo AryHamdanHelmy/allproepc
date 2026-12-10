@@ -1,4 +1,5 @@
 ---
+import Flag from "./Flag.astro";
 import type { Lang } from "../data/site";
 import { UI, getLangFromUrl, localizePath } from "../i18n/translations";
 
@@ -39,8 +40,8 @@ const isActive = (rawHref: string) => {
 const enHref = localizePath(Astro.url.pathname, "en");
 const idHref = localizePath(Astro.url.pathname, "id");
 const langOptions = [
-  { code: "EN", label: "English", href: enHref, active: lang === "en" },
-  { code: "ID", label: "Indonesia", href: idHref, active: lang === "id" },
+  { code: "EN", flag: "en" as const, label: "English", href: enHref, active: lang === "en" },
+  { code: "ID", flag: "id" as const, label: "Indonesia", href: idHref, active: lang === "id" },
 ];
 ---
 
@@ -85,6 +86,7 @@ const langOptions = [
         aria-haspopup="menu"
         class="flex items-center gap-1 rounded-full border border-slate-300 px-3 py-1 text-sm font-medium text-slate-800 transition-colors hover:border-black hover:bg-black hover:text-white"
       >
+        <Flag code={lang} class="h-3.5 w-5" />
         <span>{lang.toUpperCase()}</span>
         <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
           <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
@@ -108,7 +110,10 @@ const langOptions = [
                   opt.active ? "font-semibold text-blue-600" : "text-slate-700",
                 ]}
               >
-                <span>{opt.label}</span>
+                <span class="flex items-center gap-2">
+                  <Flag code={opt.flag} class="h-4 w-6" />
+                  {opt.label}
+                </span>
                 <span class="text-xs font-bold">{opt.code}</span>
               </a>
             </li>
@@ -122,8 +127,9 @@ const langOptions = [
         href={lang === "en" ? idHref : enHref}
         hreflang={lang === "en" ? "id" : "en"}
         aria-label={t.switchLabel}
-        class="rounded-full border border-slate-300 px-2.5 py-1 text-xs font-semibold text-slate-800"
+        class="inline-flex items-center gap-1.5 rounded-full border border-slate-300 px-2.5 py-1 text-xs font-semibold text-slate-800"
       >
+        <Flag code={lang} class="h-3 w-4.5" />
         {lang.toUpperCase()}
       </a>
       <button
@@ -191,12 +197,13 @@ const langOptions = [
             href={opt.href}
             hreflang={opt.code.toLowerCase()}
             class:list={[
-              "rounded-full border px-4 py-1.5 text-sm font-medium transition-colors",
+              "inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-medium transition-colors",
               opt.active
                 ? "border-black bg-black text-white"
                 : "border-slate-300 text-slate-700 hover:border-black",
             ]}
           >
+            <Flag code={opt.flag} class="h-4 w-6" />
             {opt.code} · {opt.label}
           </a>
         ))

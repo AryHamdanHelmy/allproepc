@@ -2,6 +2,8 @@
 import { SITE, type Lang } from "../data/site";
 import { UI, getLangFromUrl } from "../i18n/translations";
 import Client from "./Client.astro";
+import PhoneIcon from "../assets/phone-icon.png";
+import EmailIcon from "../assets/email-icon.png";
 
 interface Props {
   lang?: Lang;
@@ -15,6 +17,14 @@ const t = UI[lang].contactSection;
 // Paste your form endpoint here (Formspree, Web3Forms, etc.).
 // While empty, the form opens the visitor's email app instead.
 const FORM_ENDPOINT = "";
+
+// Optional icon images for phone and email.
+// Put the files in public/icons/ and set the path, e.g. "/icons/phone.png".
+// While a path is empty, a default icon is shown.
+const ICONS = {
+  phone: PhoneIcon.src,
+  email: EmailIcon.src,
+};
 
 const contact = {
   ...SITE.contact,
@@ -65,8 +75,17 @@ const fieldClass = `mt-2 w-full rounded-tl-xl rounded-br-xl border px-4 py-3 tra
           <p class="text-sm font-semibold uppercase tracking-wider">{t.phoneLabel}</p>
           <a
             href={`tel:${contact.phone.replace(/\s/g, "")}`}
-            class:list={["mt-2 inline-block transition-colors", theme.muted, theme.link]}
+            class:list={["mt-2 inline-flex items-center gap-3 transition-colors", theme.muted, theme.link]}
           >
+            {
+              ICONS.phone ? (
+                <img src={ICONS.phone} alt="" class="h-6 w-6 object-contain" />
+              ) : (
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                </svg>
+              )
+            }
             {contact.phone}
           </a>
         </li>
@@ -74,8 +93,17 @@ const fieldClass = `mt-2 w-full rounded-tl-xl rounded-br-xl border px-4 py-3 tra
           <p class="text-sm font-semibold uppercase tracking-wider">{t.emailLabel}</p>
           <a
             href={`mailto:${contact.email}`}
-            class:list={["mt-2 inline-block transition-colors", theme.muted, theme.link]}
+            class:list={["mt-2 inline-flex items-center gap-3 transition-colors", theme.muted, theme.link]}
           >
+            {
+              ICONS.email ? (
+                <img src={ICONS.email} alt="" class="h-6 w-6 object-contain" />
+              ) : (
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                </svg>
+              )
+            }
             {contact.email}
           </a>
         </li>
